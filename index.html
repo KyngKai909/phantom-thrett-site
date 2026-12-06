@@ -1595,6 +1595,19 @@ body.has-player main.page:not(#home):not(#archive){padding-bottom:96px}
 .sstk.big .in{padding-right:clamp(26px,6cqi,46px)}
 @media(max-width:700px){.cl{max-width:47%}}
 
+/* aisle signs hang from the rule under "the crates" */
+#ssTop{margin-bottom:0}
+.rooms{margin-top:0;gap:16px}
+.rooms button{margin-top:36px;transform-origin:50% -36px}
+.rooms button::before,.rooms button::after{top:-36px;width:10px;height:46px;margin-left:-5px;background:radial-gradient(circle at 50% 3px,#17140f 0 2.6px,transparent 3px),radial-gradient(circle at 50% calc(100% - 5px),#fbfaf6 0 2px,#b8925f 2.3px 4px,#17140f 4.2px 4.9px,transparent 5.1px),linear-gradient(#17140f,#17140f) 50% 0/1.25px calc(100% - 6px) no-repeat}
+.rooms button::before{left:20%}.rooms button::after{right:auto;left:80%}
+.rooms button[aria-pressed=true]::before,.rooms button[aria-pressed=true]::after{background:radial-gradient(circle at 50% 3px,#17140f 0 2.6px,transparent 3px),radial-gradient(circle at 50% calc(100% - 5px),#17140f 0 2px,#b8925f 2.3px 4px,#f4efe6 4.2px 4.9px,transparent 5.1px),linear-gradient(#17140f,#17140f) 50% 0/1.25px calc(100% - 10px) no-repeat}
+.rooms button:hover{transform:rotate(-.8deg)}
+.rooms button:nth-child(2):hover{transform:rotate(.8deg)}
+.rooms button[aria-pressed=true]{transform:none}
+.rooms button{padding-top:20px}
+@media(max-width:700px){#samples .stools-m{gap:8px}#samples .stools-m .fbtn{padding:0 5px 0 12px;gap:4px}#samples .stools-m .fbtn i{width:22px;height:22px;flex:none}#samples .stools-m .fbtn i svg{width:11px;height:11px}.rooms button b{font-size:23px;display:block;white-space:nowrap}.rooms button small{display:none!important}.stools-m .fbtn>span{font-size:0;letter-spacing:0}.stools-m .fbtn>span em{font-size:15px;letter-spacing:.02em;margin:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rooms button{margin-top:30px;transform-origin:50% -30px}.rooms button::before,.rooms button::after{top:-30px;height:40px}.stools-m{margin-top:14px}}
+
 /* ---- media + player polish ---- */
 .np-qa .pill{min-height:40px}
 .np-vol{display:flex;align-items:center;gap:6px;width:min(46vh,440px);color:#f4efe6}
@@ -2843,7 +2856,7 @@ function drawDividers(){const cnt=k=>SS.filter(r=>inRoom(r,k,'all')).length;
  $$('#ssRooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===SSV.room))}
 function drawSamples(){const l=ssList(),vid=SSV.room==='cartoons';$('#ssGrid').innerHTML=l.map(ssCard).join('')||`<li class="empty2">nothing like that in the crates right now. I'm still digging.</li>`;
  $('#ssCnt').textContent=`${l.length} ${vid?(l.length===1?'tape or disc':'tapes and discs'):(l.length===1?'record':'records')}`;$$('#ssDiv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===SSV.c));$('#ssSort').value=SSV.s;$('#ssFmt').value=SSV.f;
- $('#ssFBv').textContent=SSV.c==='all'?'All':crateName(SSV.c);$('#ssMBv').textContent=SSV.f==='all'?'All':MED[SSV.f].n;$('#ssSBv').textContent=SSS.find(c=>c[0]===SSV.s)[1].replace('Price, ','')}
+ $('#ssFBv').textContent=SSV.c==='all'?'All crates':crateName(SSV.c);$('#ssMBv').textContent=SSV.f==='all'?'Formats':MED[SSV.f].n;$('#ssSBv').textContent=SSS.find(c=>c[0]===SSV.s)[1].replace('Price, ','')}
 function setRoom(k){if(SSV.room===k)return;SSV.room=k;SSV.c='all';SSV.f='all';drawDividers();drawSamples()}
 function ssInit(){
  $('#ssRooms').innerHTML=ROOMS.map(([k,l,sub])=>`<button type="button" data-room="${k}" aria-pressed="false"><b>${l}</b><span>${sub}</span><small>${SS.filter(r=>MED[r.m].room===k).length}</small></button>`).join('');drawDividers();
