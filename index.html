@@ -1312,6 +1312,7 @@ body:has(.slipw:not([hidden])) .toast{top:auto;bottom:24px}
 .fanw{position:relative;aspect-ratio:1.25;width:100%;max-width:520px;justify-self:center}
 .fan{position:absolute;top:8%;width:54%;aspect-ratio:1;left:calc(var(--i)*21%);transform:rotate(calc((var(--i) - 1)*7deg)) translateY(calc(var(--i)*4%));box-shadow:0 0 0 1px var(--ink),0 24px 26px -18px rgba(40,24,8,.7);transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:calc(3 - var(--i))}
 .fan:hover,.fan:focus-visible{transform:rotate(calc((var(--i) - 1)*7deg)) translateY(-6%);z-index:5}
+.fan:hover,.fan:focus-visible{transform:rotate(calc((var(--i) - var(--mid))*6deg)) translateY(-6%);z-index:9}
 .dlog h2{font:800 clamp(46px,5vw,84px)/.88 var(--b);margin:14px 0 12px}
 .dlog>p{font-size:16.5px;line-height:1.5;max-width:44ch}
 .dl2{list-style:none;padding:0;margin:18px 0 0;border-top:1.25px solid var(--ink)}
@@ -1528,6 +1529,71 @@ body.has-player main.page:not(#home):not(#archive){padding-bottom:96px}
  body.sb-on .stickybuy{transform:none}
  body.has-player .stickybuy{bottom:92px}
 }
+
+/* ---- sample shop: aisles, media objects, sold sticker ---- */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 26px}
+.rooms button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px;text-align:left;border:0;cursor:pointer;color:var(--ink);background:#fbfaf6;padding:16px 20px 14px;border-radius:8px;box-shadow:0 0 0 1.25px var(--ink);margin-top:22px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.rooms button::before,.rooms button::after{content:"";position:absolute;top:-22px;width:1.25px;height:22px;background:var(--ink)}
+.rooms button::before{left:22%}.rooms button::after{right:22%}
+.rooms button b{font:800 clamp(30px,3.2vw,46px)/.9 var(--b)}
+.rooms button span{grid-column:1;font:400 16px/1.2 var(--h);color:#4d4840;margin-top:6px}
+.rooms button small{grid-column:2;grid-row:1/3;align-self:center;font:400 26px/1 var(--d);min-width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 1.25px var(--ink);padding-top:2px}
+.rooms button:hover{transform:rotate(-.6deg)}
+.rooms button[aria-pressed=true]{background:var(--ink);color:#f4efe6;transform:none}
+.rooms button[aria-pressed=true] span{color:#cfc8b8}
+.rooms button[aria-pressed=true] small{box-shadow:0 0 0 1.25px #f4efe6;background:var(--red);color:var(--ink)}
+.rooms button:focus-visible{outline:2px dashed var(--red);outline-offset:4px}
+.ssc .slv{top:auto;bottom:3%;left:0;height:auto}
+.ssc .slv>svg{display:block;width:100%;height:100%}
+.ssc .slv.m-cd,.ssc .slv.m-cass{border-radius:5px;overflow:hidden}
+.ssc .slv.m-dvd,.ssc .slv.m-bd,.ssc .slv.m-hd{border-radius:8px;overflow:hidden}
+.ssc .pk{position:absolute;z-index:1;box-shadow:0 0 0 1px var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pk-disc{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efe9dc 0 7%,#9aa3ad 7.5% 8.5%,transparent 9% 30%,rgba(23,20,15,.25) 30.5% 31%,transparent 31.5%),conic-gradient(from 30deg,#dfe3e8,#f7f2e8,#d6dde6,#f2ebe0,#dfe3e8)}
+.pk-disc.bd{background:radial-gradient(circle,#efe9dc 0 7%,#9aa3ad 7.5% 8.5%,transparent 9% 30%,rgba(23,20,15,.25) 30.5% 31%,transparent 31.5%),conic-gradient(from 30deg,#c9d8ec,#f2f0ea,#b9cbe3,#eef0f4,#c9d8ec)}
+.pk-disc.hd{background:radial-gradient(circle,#efe9dc 0 7%,#9aa3ad 7.5% 8.5%,transparent 9% 30%,rgba(23,20,15,.25) 30.5% 31%,transparent 31.5%),conic-gradient(from 30deg,#e6cfcf,#f4efe8,#dcbcbc,#f2ece6,#e6cfcf)}
+.pk-vhs{background:#1b1b1d;border-radius:4px}
+.pk-vhs i{position:absolute;left:14%;right:14%;top:8%;height:22%;background:#fbf8f0;border-radius:2px}
+.pk-vhs::after{content:"";position:absolute;left:24%;right:24%;bottom:14%;height:26%;border-radius:6px;background:radial-gradient(circle at 30% 50%,#3a3a3e 0 18%,transparent 19%),radial-gradient(circle at 70% 50%,#3a3a3e 0 14%,transparent 15%),#0b0b0c}
+.pk-cass{background:#ece6da;border-radius:6px;transform:rotate(-6deg)}
+.pk-cass.jmix{background:#2a2724}
+.pk-cass i{position:absolute;left:10%;right:10%;top:10%;height:52%;border-radius:3px;background:#fbf8f0}
+.pk-cass.jmix i{background:#e8442a}
+.pk-cass::after{content:"";position:absolute;left:30%;right:30%;top:36%;height:20%;border-radius:20px;background:#17140f}
+.ssc .sl:hover .pk,.ssc .sl:focus-visible .pk{transform:translateX(8%)}
+.ssc .sl:hover .pk-disc,.ssc .sl:focus-visible .pk-disc{transform:translateX(8%) rotate(30deg)}
+.ssc .sl:hover .pk-cass{transform:rotate(-6deg) translateY(-8%)}
+.ssc .yr .mf{font:400 14px/1 var(--d);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:6px;padding:2px 5px 1px;border:1px solid rgba(23,20,15,.45);border-radius:3px;vertical-align:1px}
+.fan{z-index:var(--i);transform:rotate(calc((var(--i) - var(--mid))*6deg));box-shadow:none;filter:drop-shadow(0 0 .6px #17140f) drop-shadow(0 20px 16px rgba(40,24,8,.45))}
+.fan>svg{display:block;width:100%;height:100%}
+.crp .gal .main .stage2,.crp .gal .main.v0 .stage2{box-shadow:none;overflow:visible}
+.gal .main .stage2>svg.slvg,.gal .thumbs .stage2>svg.slvg{overflow:hidden}
+.crp .gal .main.v0 .slvg,.crp .gal .main.v1 .slvg{filter:drop-shadow(0 0 .6px #17140f) drop-shadow(0 22px 18px rgba(40,24,8,.35))}
+/* the sold sticker */
+.sstk{--c:14px;position:absolute;z-index:4;left:7%;top:9%;transform:rotate(-8deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));pointer-events:none}
+.sstk .in{display:grid;justify-items:center;gap:3px;padding:8px 15px 9px;background:#e8442a;color:#17140f;border-radius:9px;box-shadow:inset 0 0 0 3px #e8442a,inset 0 0 0 4.5px rgba(255,255,255,.85);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%)}
+.sstk small{font:400 9px/1 var(--d);letter-spacing:.2em;text-transform:uppercase}
+.sstk b{font:400 34px/.82 var(--d);letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.sstk em{font:400 12.5px/1 var(--h);font-style:normal;white-space:nowrap}
+.sstk .flap{position:absolute;right:0;bottom:0;width:var(--c);height:var(--c);background:linear-gradient(135deg,#f6efe4 0 50%,transparent 50%);transform:translate(0,0);filter:drop-shadow(-1px -1px 1px rgba(0,0,0,.18))}
+.sstk.big{--c:30px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-9deg);filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+.sstk.big .in{padding:clamp(12px,2.6cqi,20px) clamp(22px,5cqi,40px) clamp(14px,2.8cqi,22px);border-radius:14px;box-shadow:inset 0 0 0 5px #e8442a,inset 0 0 0 7px rgba(255,255,255,.85);gap:6px}
+.sstk.big small{font-size:clamp(11px,2.3cqi,15px)}
+.sstk.big b{font-size:clamp(56px,15cqi,118px)}
+.sstk.big em{font-size:clamp(15px,3.4cqi,24px)}
+.crp.fresh .sstk.big{animation:slap .6s cubic-bezier(.3,1.4,.5,1) .35s both}
+.crp.fresh .sstk.big .flap{animation:peel .5s ease-out 1s both}
+@keyframes slap{0%{opacity:0;transform:translate(-50%,-50%) rotate(-26deg) scale(1.7);filter:drop-shadow(0 40px 30px rgba(0,0,0,.25))}55%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.95);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}75%{transform:translate(-50%,-50%) rotate(-9.5deg) scale(1.03)}100%{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}}
+@keyframes peel{from{width:0;height:0}}
+@media(prefers-reduced-motion:reduce){.crp.fresh .sstk.big,.crp.fresh .sstk.big .flap{animation:none}}
+@media(max-width:700px){
+ .rooms{gap:10px;margin-bottom:18px}.rooms button{padding:12px 12px 11px;grid-template-columns:1fr}.rooms button b{font-size:28px}.rooms button span{font-size:13.5px}.rooms button small{grid-column:1;grid-row:auto;position:absolute;right:8px;top:8px;width:30px;height:30px;min-width:0;font-size:17px}
+ .stools-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stools-m .fbtn{min-width:0;padding-left:12px;padding-right:8px}.stools-m .fbtn span{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .sstk{--c:11px}.sstk .in{padding:6px 11px 7px}.sstk b{font-size:25px}.sstk small{font-size:7.5px}.sstk em{font-size:10.5px}
+}
+
+.sstk.big{--c:clamp(16px,5cqi,30px)}
+.sstk.big .in{padding-right:clamp(26px,6cqi,46px)}
+@media(max-width:700px){.cl{max-width:47%}}
 
 /* ---- media + player polish ---- */
 .np-qa .pill{min-height:40px}
@@ -1778,7 +1844,7 @@ body:has(#endcap.on) .back{opacity:0;pointer-events:none}
   <div class="stcats" id="stCats" role="group" aria-label="Show"></div>
   <ul class="pgrid" id="stGrid"></ul>
   <section class="bund" aria-labelledby="stBH"><div class="covers" id="stBundArt"></div><div><p class="kk3"><span class="bdg r">Best value</span></p><h2 id="stBH">the whole archive</h2><p>Every record from Happy December in 2010 to The Good Fight, digital, in one go. Yours to download and keep.</p><p class="pr" id="stBundP"></p><div class="acts"><button class="pill r" type="button" id="stBundAdd">Add to bag</button><a class="pill" href="#item-the-whole-archive">Details</a></div></div></section>
-  <a class="shop-ss" href="#sample-shop"><span class="mini" id="ssMini"></span><span><b>the sample shop</b><p>Records from my crates. Buy the record, a rip of it, or the samples I'd flip from it.</p></span><span class="pill k">Open the crates</span></a>
+  <a class="shop-ss" href="#sample-shop"><span class="mini" id="ssMini"></span><span><b>the sample shop</b><p>Records, tapes and cartoons from my crates. Buy the thing itself, a rip of it, or the samples I'd flip from it.</p></span><span class="pill k">Open the crates</span></a>
   <div class="stb"><h2>the sold-out shelf</h2><div class="tools"><span class="cnt">gone, but they stay on display</span></div></div>
   <ul class="pgrid" id="stOut"></ul>
   <p class="smpl" style="margin-top:26px">sample prices, stock and new items (the cassette, the bundles, gift cards) for now.</p>
@@ -1789,22 +1855,23 @@ body:has(#endcap.on) .back{opacity:0;pointer-events:none}
 <main class="page" id="samples" data-page="samples" hidden><div class="mx ss">
   <span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
   <div class="mx-hd"><div><p class="kk">Drawing 08, the sample shop</p><h1>sample shop</h1></div>
-    <div><p>Serious Cartoons closed in 2021. I never stopped digging. These are records out of my crates: buy the record itself, a rip of it, or the samples I'd flip from it.</p><p class="note">one copy of every record. when it sells, the rips and samples stay up.</p></div></div>
+    <div><p>Serious Cartoons closed in 2021. I never stopped digging. Records, CDs and tapes on one side, cartoons and anime on VHS and disc on the other. Buy the thing itself, a rip of it, or the samples I'd flip from it.</p><p class="note">one copy of everything. when it sells, the rips and samples stay up.</p></div></div>
   <section class="dig" aria-labelledby="digH"><div class="fanw" id="digArt"></div>
-    <div class="dlog"><p class="kk3"><span class="bdg r">This week's dig</span><span class="bdg">Sat, Nov 29</span></p><h2 id="digH">the swap meet in fontana</h2><p>Six crates, two hours, three records came home. The stickers are what I paid. Drums on the Velvet Concords, horns on Los Caminos, and a library record hiding under the polka.</p>
+    <div class="dlog"><p class="kk3"><span class="bdg r">This week's dig</span><span class="bdg">Sat, Nov 29</span></p><h2 id="digH">the swap meet in fontana</h2><p>Six crates and a box of tapes. Drums on the Velvet Concords, horns on Los Caminos, a library record hiding under the polka, a trunk tape, and a cartoon still in its rental box. The stickers are what I paid.</p>
     <ol class="dl2" id="digL"></ol><div class="acts"><button class="pill k" type="button" id="digGo">See what I just dug</button></div></div></section>
   <div class="fmt4" aria-label="Four ways to buy">
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="30" height="30" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="24" r="13" fill="#17140f"/><circle cx="32" cy="24" r="4" fill="#e8442a"/></svg><b>The record</b><span>The copy I dug, cleaned and graded. One of one.</span></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 30c3 3 7 4 11 4" stroke="#e8442a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>CD rip</b><span>Burned from that copy to a CD-R, labeled by hand.</span></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M15 21l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34v8h32v-8" fill="none" stroke="#e8442a" stroke-width="2.4" stroke-linecap="round"/></svg><b>Digital rip</b><span>24-bit WAV and FLAC, cleaned, split by track.</span></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><rect x="5" y="20" width="3" height="8"/><rect x="10" y="14" width="3" height="20"/><rect x="15" y="18" width="3" height="12"/><rect x="25" y="10" width="3" height="28"/><rect x="30" y="16" width="3" height="16"/><rect x="40" y="20" width="3" height="8"/></g><path d="M21 6v36M36 6v36" stroke="#e8442a" stroke-width="2"/></svg><b>The samples</b><span>The parts I'd flip, cut on the beat, with tempo and key.</span></div></div>
-  <div class="stb" id="ssTop"><h2>the crates</h2><div class="tools"><span class="cnt" id="ssCnt"></span><label class="sortw">Sort<select id="ssSort" aria-label="Sort"></select></label></div>
-    <div class="stools-m"><button class="fbtn" type="button" id="ssFB" aria-haspopup="dialog"><span>Crate <em id="ssFBv">All</em></span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><button class="fbtn" type="button" id="ssSB" aria-haspopup="dialog"><span>Sort <em id="ssSBv">Just dug</em></span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button></div></div>
-  <div class="crate"><div class="dividers" id="ssDiv" role="group" aria-label="Crate"></div><div class="lip" aria-hidden="true"><span>Serious Cartoons Records &amp; Tapes</span><i></i><span>est. 2017, San Bernardino</span></div></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="9" width="30" height="30" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="24" r="13" fill="#17140f"/><circle cx="32" cy="24" r="4" fill="#e8442a"/></svg><b>The real thing</b><span>The record, tape or disc I dug, cleaned and graded. One of one.</span></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 30c3 3 7 4 11 4" stroke="#e8442a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>A copy</b><span>A CD-R of a record, a DVD-R of a VHS, made from that copy.</span></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M15 21l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34v8h32v-8" fill="none" stroke="#e8442a" stroke-width="2.4" stroke-linecap="round"/></svg><b>Digital rip</b><span>Audio in WAV and FLAC, video in MP4, from that copy.</span></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor"><rect x="5" y="20" width="3" height="8"/><rect x="10" y="14" width="3" height="20"/><rect x="15" y="18" width="3" height="12"/><rect x="25" y="10" width="3" height="28"/><rect x="30" y="16" width="3" height="16"/><rect x="40" y="20" width="3" height="8"/></g><path d="M21 6v36M36 6v36" stroke="#e8442a" stroke-width="2"/></svg><b>The samples</b><span>The parts I'd flip: drums, loops, dialogue, sound bites.</span></div></div>
+  <div class="stb" id="ssTop"><h2>the crates</h2><div class="tools"><span class="cnt" id="ssCnt"></span><label class="sortw">Format<select id="ssFmt" aria-label="Format"></select></label><label class="sortw">Sort<select id="ssSort" aria-label="Sort"></select></label></div>
+    <div class="stools-m"><button class="fbtn" type="button" id="ssFB" aria-haspopup="dialog"><span>Crate <em id="ssFBv">All</em></span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><button class="fbtn" type="button" id="ssMB" aria-haspopup="dialog"><span>Format <em id="ssMBv">All</em></span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button><button class="fbtn" type="button" id="ssSB" aria-haspopup="dialog"><span>Sort <em id="ssSBv">Just dug</em></span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></button></div></div>
+  <div class="rooms" id="ssRooms" role="group" aria-label="Aisle"></div>
+  <div class="crate"><div class="dividers" id="ssDiv" role="group" aria-label="Crate"></div><div class="lip" aria-hidden="true"><span id="ssLipL">Serious Cartoons Records &amp; Tapes</span><i></i><span>est. 2017, San Bernardino</span></div></div>
   <ul class="ssgrid" id="ssGrid"></ul>
-  <section class="sell" aria-labelledby="sellH"><div><p class="kk">Selling records?</p><h2 id="sellH">i'm still buying.</h2><p>Boxes in the garage, your uncle's collection, a crate from a move. Soul, jazz, gospel, library, film, anything with drums. Tell me what you've got and I'll make you an offer.</p><div class="acts"><a class="pill r" href="#letters">Write me about your records</a></div></div>
-    <div class="box3" aria-hidden="true"><span class="flap"></span><span class="tape3"></span><b>records</b><small>handle with care</small></div></section>
-  <p class="smpl" style="margin-top:26px">sample records, prices and grades for now. rips and samples only go up on records I have the rights to sell.</p>
+  <section class="sell" aria-labelledby="sellH"><div><p class="kk">Selling records?</p><h2 id="sellH">i'm still buying.</h2><p>Boxes in the garage, your uncle's collection, a crate from a move. Records with drums, tapes nobody's heard, cartoons and anime on any format. Tell me what you've got and I'll make you an offer.</p><div class="acts"><a class="pill r" href="#letters">Write me about your records</a></div></div>
+    <div class="box3" aria-hidden="true"><span class="flap"></span><span class="tape3"></span><b>records</b><small>and tapes, handle with care</small></div></section>
+  <p class="smpl" style="margin-top:26px">sample records, prices and grades for now. rips and samples only go up on things I have the rights to sell.</p>
   <div class="tblock"><b>08</b><span>Sample Shop</span><span>Serious Cartoons, reopened here</span><span>Sheet 9 of 9</span><span>Payments: Clear</span></div>
 </div></main>
 <main class="page" id="crate" data-page="crate" hidden><div class="mx" id="crateBox"></div></main>
@@ -1955,7 +2022,7 @@ const PRICE={cd:['Stone Rolling, CD',25],sw:['Selected Works',15],gf:['The Good 
 const SM={home:0,fly:0};
 const stageH=()=>{const pg=$$('.page').find(p=>!p.hidden);const st=pg&&pg.querySelector('.stage');return st?st.clientHeight:innerHeight};
 const PL=[ // bottom to top
- ['sample-shop','p-ink','08','Sample Shop','Records from my crates',K.crate(250,140,270,-4,['#c9572f','#e2a23b','#2f6f73','#f1ece2','#46695a'])+K.wavep(30,300,230,6)+`<span class="tag" style="color:#f4efe6;left:auto;right:26px">sample shop</span>`],
+ ['sample-shop','p-ink','08','Sample Shop','Records, tapes and cartoons',K.crate(250,140,270,-4,['#c9572f','#e2a23b','#2f6f73','#f1ece2','#46695a'])+K.wavep(30,300,230,6)+`<span class="tag" style="color:#f4efe6;left:auto;right:26px">sample shop</span>`],
  ['listen','p-paper','07','Listen','The library, free to play',K.rec(370,150,200,-6,EV[23])+K.tape(110,280,210,5,'the library','free to play')+`<span class="tag" style="left:auto;right:26px">listen</span>`],
  ['letters','p-white','06','Letters','Notes from the studio',K.env(150,100,330,-6)+`<span class="tag">letters</span>`],
  ['about','p-paper','05','About','The most-known unknown',K.note(320,34,250,5)+K.photo(60,70,200,-8,'ph2','the studio')+`<span class="tag">about</span>`],
@@ -2528,10 +2595,8 @@ shopInit();
 /* =================== pages =================== */
 const STUB={};
 /* =================== SAMPLE SHOP =================== */
-const SSC=[['all','Every crate'],['new','Just dug'],['soul','Soul'],['jazz','Jazz'],['gospel','Gospel'],['funk','Funk'],['library','Library'],['film','Film'],['latin','Latin'],['odd','Odds']];
 const SSS=[['dug','Just dug'],['low','Price, low to high'],['high','Price, high to low'],['old','Oldest first'],['grade','Best condition']];
 const GRADES=['M','NM','VG+','VG','VG-','G+','G'];
-const SSF={cd:9,rip:6};
 const SS=[
  {id:'hold-me-till-sunday',a:'The Velvet Concords',t:'Hold Me Till Sunday',y:1971,lb:'Tri-City Records',cat:'TC-1104',g:'soul',mg:'VG+',sg:'VG',p:24,dug:'2026-11-29',dp:'the swap meet in Fontana',nw:1,sk:'soul',c1:'#c9572f',c2:'#2a1d16',c3:'#f1d9a7',paid:3,cl:1,
   w:{ring:'ring wear, light',sticker:'paid $3, swap meet',seam:'tape on the spine'},
@@ -2544,7 +2609,7 @@ const SS=[
   ch:[['Choir swell','side A, 0:12',74,'A♭',6],['Piano intro','side A, 0:00',74,'A♭',9],['Hand claps','side B, 1:40',98,'none',4],['Lead vocal, “valley”','side A, 2:02',74,'A♭',3],['Hammond outro','side B, 3:20',70,'D♭',11]],
   on:10,tr:{A:['Walk Through the Valley','Morning Star','He Knows'],B:['Old Ship of Zion','Glory Bound','Lay It Down']}},
  {id:'night-freight',a:'The Inland Quartet',t:'Night Freight',y:1964,lb:'Desert Sound',cat:'DS-9',g:'jazz',mg:'NM',sg:'VG+',p:35,dug:'2026-10-18',dp:'a man in Redlands selling his dad\'s records',sk:'jazz',c1:'#e8442a',c2:'#17140f',c3:'#ece6d8',paid:5,cl:0,
-  w:{ring:'clean, no ring',sticker:'paid $5, a garage in Redlands',seam:'corners soft'},
+  w:{ring:'clean, no ring',sticker:'paid $5, a garage',seam:'corners soft'},
   nt:"Four guys from Riverside who made one record. The ride cymbal on Night Freight is the reason I make beats the way I do.",
   ch:[],on:25,tr:{A:['Night Freight','Colton Yard','Blue Grade'],B:['Cajon Pass','Fourth Shift','Home by Six']}},
  {id:'fiesta-en-colton',a:'Orquesta Los Caminos',t:'Fiesta en Colton',y:1973,lb:'Discos Cañón',cat:'DC-77',g:'latin',mg:'VG+',sg:'VG+',p:20,dug:'2026-11-29',dp:'the swap meet in Fontana',nw:1,sk:'latin',c1:'#2f6f73',c2:'#f2c14e',c3:'#f6ead2',paid:2,cl:1,
@@ -2571,7 +2636,7 @@ const SS=[
   nt:"Poems over congas. Half of it is an intro for something. You'll hear him on the next tape.",
   ch:[['“This is for the block”','side A, 0:04',0,'none',3],['Conga loop','side A, 1:20',96,'none',6],['“Say it plain”','side B, 0:50',0,'none',2]],
   on:null,tr:{A:['Words for the Block','Say It Plain','Corner Prayer'],B:['Brothers','Mama\'s Kitchen','Morning']}},
- {id:'lately',a:'The Satin Tones',t:'Lately',y:1969,lb:'Gemini Sound',cat:'GS-45',g:'soul',mg:'VG+',sg:'VG',p:22,sold:1,dug:'2026-10-25',dp:'the swap meet in Fontana',sk:'soul',c1:'#5a4a8a',c2:'#17140f',c3:'#f0d9c4',paid:3,cl:1,
+ {id:'lately',a:'The Satin Tones',t:'Lately',y:1969,lb:'Gemini Sound',cat:'GS-45',g:'soul',mg:'VG+',sg:'VG',p:22,sold:1,soldOn:'2026-11-30',dug:'2026-10-25',dp:'the swap meet in Fontana',sk:'soul',c1:'#5a4a8a',c2:'#17140f',c3:'#f0d9c4',paid:3,cl:1,
   w:{ring:'ring wear, light',sticker:'paid $3, swap meet',seam:'clean'},
   nt:"The record went fast. The rips and the harmony stack are still here.",
   ch:[['Harmony stack','side A, 0:18',80,'E',4],['Rimshot groove','side A, 1:02',80,'none',6],['Bass and vibes','side B, 0:40',78,'C♯ minor',8],['Falsetto run','side B, 2:15',80,'E',3]],
@@ -2586,14 +2651,148 @@ const SS=[
   ch:[['Drum loop, dry','side B, 0:00',94,'none',8],['Bass line','side B, 0:16',94,'G minor',8],['Strings, rising','side A, 0:40',88,'D',6],['Brass hit','side A, 2:30',94,'G minor',2],['Electric piano','side A, 1:10',88,'D',10],['Tape stop','side B, 3:02',94,'none',2],['Bongos','side B, 1:50',94,'none',6]],
   on:5,tr:{A:['Modern Living','The Office Party','Sunlit Plaza','Coffee Break'],B:['Weather Report','Commuter','City Lights','Sign-Off']}}
 ];
+/* ---- media: records, CDs, tapes, VHS and discs ---- */
+const MED={
+ lp:{n:'Vinyl',ob:'record',dim:'12⅜ in',g:['Record','Sleeve'],room:'records',copy:['CD rip','burned to a CD-R from this copy, hand-labeled',9],rip:['Digital rip','24-bit WAV and FLAC, split by track',6]},
+ cd:{n:'CD',ob:'CD',dim:'4⅞ in',g:['Disc','Case'],room:'records',copy:null,rip:['Digital rip','WAV and FLAC, checked against the disc',5]},
+ cass:{n:'Cassette',ob:'tape',dim:'2¾ in',g:['Tape','Case'],room:'records',copy:null,rip:['Digital rip','24-bit WAV, cleaned, split by track',6]},
+ vhs:{n:'VHS',ob:'tape',dim:'8 in',g:['Tape','Sleeve'],room:'cartoons',copy:['DVD-R transfer','transferred from this tape, burned, hand-labeled',10],rip:['Digital transfer','captured from this tape, MP4',8]},
+ dvd:{n:'DVD',ob:'DVD',dim:'7½ in',g:['Disc','Case'],room:'cartoons',copy:null,rip:['Digital rip','MP4, chapters kept',8]},
+ bd:{n:'Blu-ray',ob:'Blu-ray',dim:'6¾ in',g:['Disc','Case'],room:'cartoons',copy:null,rip:['Digital rip','1080p MP4, chapters kept',10]},
+ hd:{n:'HD DVD',ob:'HD DVD',dim:'6¾ in',g:['Disc','Case'],room:'cartoons',copy:null,rip:['Digital rip','1080p MP4, chapters kept',10]}};
+const VB={lp:[300,300],cd:[340,300],cass:[312,200],vhs:[300,545],dvd:[300,422],bd:[300,380],hd:[300,380]};
+const isVid=r=>MED[r.m].room==='cartoons';
+const ROOMS=[['records','the records','vinyl, CDs and tapes'],['cartoons','the cartoons','VHS, DVD, Blu-ray, HD DVD']];
+const SSCR={records:[['all','Every crate'],['new','Just dug'],['soul','Soul'],['jazz','Jazz'],['gospel','Gospel'],['funk','Funk'],['hiphop','Hip-hop'],['library','Library'],['film','Scores'],['latin','Latin'],['odd','Odds']],
+ cartoons:[['all','Every crate'],['new','Just dug'],['sat','Saturday morning'],['anime','Anime'],['movies','Movies'],['tv','Taped off TV'],['odd2','Oddities']]};
+const SSM={records:[['all','All formats'],['lp','Vinyl'],['cd','CD'],['cass','Cassette']],cartoons:[['all','All formats'],['vhs','VHS'],['dvd','DVD'],['bd','Blu-ray'],['hd','HD DVD']]};
+const crateName=g=>([...SSCR.records,...SSCR.cartoons].find(c=>c[0]===g)||[0,g])[1];
+SS.push(
+ {id:'ontario-ave',m:'cd',a:'Westside Ninety',t:'Ontario Ave.',y:1994,lb:'Ninety Records',cat:'NR-002',g:'hiphop',mg:'VG+',sg:'G+',p:18,dug:'2026-11-15',dp:'a pawn shop in Colton',sk:'hiphop',c1:'#f1ece2',c2:'#17140f',c3:'#e8442a',paid:2,sp:[300,262],cl:1,
+  wp:[['case cracked',330,8],['paid $2, pawn shop',300,262],['booklet water ripple',70,290]],
+  nt:"A CD single from four kids in Ontario. Every version is on it, the instrumental and the a cappella. That's a gift.",
+  ch:[['Drum loop','track 2, 0:14',94,'none',8],['Bass line','track 2, 0:30',94,'F minor',8],['Hook, a cappella','track 4, 0:22',94,'F minor',4],['Record scratch','track 1, 0:02',94,'none',2]],
+  on:20,tr:{A:['Ontario Ave.','Ontario Ave. (Instrumental)','Ninety Freestyle','Ontario Ave. (A Cappella)']}},
+ {id:'quiet-storm-sundays',m:'cass',a:'Taped off the radio',t:'Quiet Storm, Sunday Nights',y:1989,lb:'home recording',cat:'C-90',g:'soul',mg:'VG',sg:'VG',p:12,dug:'2026-11-22',dp:'an estate sale in Rialto',sk:'jhome',c1:'#f4ecd8',c2:'#2f3a8a',c3:'#e8442a',paid:1,sp:[278,34],cl:0,
+  wp:[['dated by hand',150,120],['paid $1, all eleven',278,34],['tabs punched out',300,190]],
+  nt:"Somebody taped the quiet storm every Sunday in 1989 and dated every one. The DJ talks over the intros. I bought all eleven.",
+  ch:[],on:null,tr:{A:['Sunday, March 5, 1989','the first hour'],B:['Sunday, March 5, 1989','the second hour']}},
+ {id:'fontana-freestyles',m:'cass',a:'DJ Kilo 9',t:'Fontana Freestyles Vol. 1',y:1997,lb:'self-released',cat:'K9-01',g:'hiphop',mg:'VG+',sg:'VG',p:20,dug:'2026-11-29',dp:'the swap meet in Fontana',nw:1,sk:'jmix',c1:'#17140f',c2:'#f4efe6',c3:'#e8442a',paid:5,sp:[44,168],cl:1,
+  wp:[['photocopied card',150,40],['paid $5, swap meet',44,168],['case scuffed',310,100]],
+  nt:"Sold out of a trunk at the swap meet in '97. I tracked down Kilo 9 and he said put it up. Side B is all breaks.",
+  ch:[['Break, side B','side B, 0:40',96,'none',8],['Shout-out drop','side A, 0:05',0,'none',3],['Scratch routine','side A, 12:10',96,'none',6],['Air horn, his','side A, 0:01',0,'none',2]],
+  on:26,tr:{A:['Intro','Freestyles, part one','Shout-outs'],B:['Breaks, all of them','Outro']}},
+ {id:'rocket-ranch-rangers',m:'vhs',a:'Starlight Kids',t:'Rocket Ranch Rangers',sub:'Volume 2: Trouble on Moon Mesa',y:1987,lb:'Starlight Kids Home Video',cat:'SKV-1107',g:'sat',mg:'VG',sg:'VG-',p:15,dug:'2026-11-29',dp:'the swap meet in Fontana',nw:1,sk:'cartoon',c1:'#2f6fb0',c2:'#f2c14e',c3:'#e8442a',paid:2,sp:[262,300],rent:'Starlight Video, Colton',rt:'66 min',cl:1,
+  wp:[['ex-rental sticker',66,368],['paid $2, swap meet',262,300],['corners crushed',296,540]],
+  nt:"Three episodes and the bumpers. I watched this every Saturday at my grandma's. The theme has a drum fill I've wanted to flip for twenty years.",
+  ch:[['Theme, first 8 bars','0:00:12',112,'C',8],['“Meanwhile, on Moon Mesa…”','0:14:40',0,'none',3],['Laser zap','0:21:05',0,'none',1],['Villain laugh','0:33:18',0,'none',3],['Commercial bumper','0:44:02',112,'C',4]],
+  on:null,tr:{A:['Trouble on Moon Mesa','The Comet Rodeo','Lasso the Stars']}},
+ {id:'saturday-morning-oct-92',m:'vhs',a:'Taped off TV',t:'Saturday Morning, Oct. 17, 1992',y:1992,lb:'home recording',cat:'T-120',g:'tv',mg:'VG',sg:'G+',p:10,dug:'2026-11-08',dp:'a church rummage sale',sk:'homevhs',c1:'#1b1b1f',c2:'#c9ccd1',c3:'#e8442a',paid:1,sp:[250,470],rt:'4 hours',cl:0,
+  wp:[['handwritten label',150,250],['paid $1, rummage sale',250,470],['tab broken off',290,20]],
+  nt:"Four hours of somebody's Saturday, commercials and station breaks and all. This doesn't exist anywhere else. The tape only, I can't sell copies of what's on it.",
+  ch:[],on:null,tr:{A:['Cartoons, 7 AM to 11 AM','Commercials and station breaks','Half of the noon news']}},
+ {id:'learn-to-breakdance',m:'vhs',a:'Professor Pop',t:'Learn to Breakdance',sub:'with Professor Pop',y:1984,lb:'Body Beat Video',cat:'BBV-12',g:'odd2',mg:'VG+',sg:'VG',p:12,sold:1,soldOn:'2026-12-02',dug:'2026-10-25',dp:'a thrift store in Upland',sk:'howto',c1:'#f2c14e',c2:'#17140f',c3:'#e8442a',paid:3,sp:[256,72],rent:'Video Hut, Upland',rt:'45 min',cl:1,
+  wp:[['rental sticker',66,368],['paid $3, thrift',256,72],['spine sun-faded',6,300]],
+  nt:"A man in a tracksuit teaching windmills to a gym full of kids. The beat under the warm-up is better than it has any right to be.",
+  ch:[['“Pop! Lock!”','0:03:40',0,'none',2],['Warm-up beat','0:05:10',104,'none',8],['Scratch intro','0:00:20',104,'none',4],['“Now you try”','0:12:02',0,'none',2]],
+  on:null,tr:{A:['Warm-up','The six-step','Windmills, go slow','Freezes']}},
+ {id:'neon-courier-2099',m:'dvd',a:'Studio Hoshikawa',t:'Neon Courier 2099',y:2003,lb:'Hoshikawa Pictures USA',cat:'HP-0451',g:'anime',mg:'NM',sg:'VG+',p:22,dug:'2026-11-01',dp:'a used bookstore in Claremont',sk:'anime',c1:'#1b1f3a',c2:'#e8442a',c3:'#7fd0e6',kat:'ネオン・クーリエ',paid:6,sp:[60,388],rt:'90 min, subtitled',cl:0,
+  wp:[['slipcover kept',8,200],['paid $6, bookstore',60,388],['disc clean, no scratches',230,300]],
+  nt:"A three-episode OVA, subtitled. The synth score is why I bought it. The disc only, I can't sell copies of anime.",
+  ch:[],on:null,tr:{A:['Episode 1: Last Delivery','Episode 2: Rain on Route 9','Episode 3: The Signal']}},
+ {id:'paper-lantern-town',m:'bd',a:'Studio Hoshikawa',t:'Paper Lantern Town',y:2012,lb:'Hoshikawa Pictures USA',cat:'HP-B12',g:'anime',mg:'NM',sg:'NM',p:28,dug:'2026-10-11',dp:'a garage sale in Loma Linda',sk:'anime2',c1:'#f6d9a2',c2:'#3a2412',c3:'#e8442a',kat:'紙提灯の町',paid:4,sp:[256,80],rt:'104 min',cl:0,
+  wp:[['still shrink-wrapped',150,150],['paid $4, garage sale',256,80],['wrap torn, corner',296,376]],
+  nt:"Never opened. A film about a town that lights a lantern for everyone who leaves. I almost kept it.",
+  ch:[],on:null,tr:{A:['The film','How it was drawn, a short','Trailers']}},
+ {id:'moonlight-garage',m:'hd',a:'Desert Lamp Animation',t:'Moonlight Garage',y:2007,lb:'Desert Lamp Home Entertainment',cat:'DL-HD07',g:'movies',mg:'VG+',sg:'VG',p:30,dug:'2026-11-15',dp:'a pawn shop in Colton',sk:'movie2',c1:'#101a33',c2:'#f2c14e',c3:'#f1ece2',paid:4,sp:[256,326],rt:'88 min',cl:1,
+  wp:[['red case, HD DVD',150,18],['paid $4, pawn shop',256,326],['hinge loose',4,220]],
+  nt:"Came out on HD DVD in 2007, then the format lost and it never came out on anything else. Desert Lamp said I can sell rips.",
+  ch:[['Engine turning over','0:06:12',0,'none',4],['Theme, the horn line','0:01:30',88,'D minor',8],['Radio static','0:44:51',0,'none',5],['“Keep it running”','1:12:09',0,'none',2]],
+  on:8,tr:{A:['The film','Commentary','The garage, a short']}});
+SS.forEach(r=>{r.m=r.m||'lp'});
+/* shared bits */
+const STK=(r,x,y)=>r.paid==null?'':`<g transform="translate(${x} ${y}) rotate(${(hsh(r.id)%24)-12})"><circle r="19" fill="#f6a43a"/><circle r="19" fill="none" stroke="#c1661c" stroke-width="1"/><text y="-3" text-anchor="middle" font-family="${HAND}" font-size="8" fill="#3a1d07">${r.paid?'paid':'got it'}</text><text y="10" text-anchor="middle" font-family="${HAND}" font-size="${r.paid>9?12:14}" fill="#3a1d07">${r.paid?'$'+r.paid:'free'}</text></g>`;
+const GRN=(W,H)=>`<rect width="${W}" height="${H}" fill="url(#ssGrain)" opacity=".3" style="mix-blend-mode:multiply"/>`;
+const SHEEN=(W,H)=>`<path d="M0 0H${W*.42}L${W*.12} ${H}H0z" fill="#fff" opacity=".1"/>`;
+function lines2(t,max){const w=t.split(' ');let a='',b='';for(const x of w){if((a+' '+x).trim().length<=max&&!b)a=(a+' '+x).trim();else b=(b+' '+x).trim()}return b?[a,b]:[a]}
+/* portrait art for tapes and discs */
+function poster(r,W,H){const{c1,c2,c3}=r,T=r.t,id=hsh(r.id),R=rnd(id);let g='';
+ switch(r.sk){
+ case'cartoon':{let st='';for(let i=0;i<22;i++)st+=`<circle cx="${(R()*W).toFixed(1)}" cy="${(R()*H*.55).toFixed(1)}" r="${(R()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(R()*.6+.4).toFixed(2)}"/>`;
+  const L=lines2(T.toUpperCase(),12);
+  g=`<defs><linearGradient id="cg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a52"/><stop offset=".7" stop-color="${c1}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#cg${id})"/>${st}
+  <circle cx="${W*.78}" cy="${H*.36}" r="${W*.17}" fill="${c2}"/><ellipse cx="${W*.78}" cy="${H*.36}" rx="${W*.27}" ry="${W*.06}" fill="none" stroke="${c3}" stroke-width="5" transform="rotate(-14 ${W*.78} ${H*.36})"/>
+  <path d="M0 ${H*.74}L${W*.18} ${H*.69}L${W*.3} ${H*.71}L${W*.42} ${H*.64}L${W*.62} ${H*.66}L${W*.74} ${H*.6}L${W} ${H*.67}V${H}H0z" fill="${c3}"/><path d="M0 ${H*.8}L${W*.3} ${H*.76}L${W*.6} ${H*.79}L${W} ${H*.75}V${H}H0z" fill="#8f2a17"/>
+  <g transform="translate(${W*.34} ${H*.5}) rotate(-28)"><path d="M-14 40c-10 18-6 34 0 46 6-12 10-28 0-46z" fill="${c2}"/><path d="M-22 -30h44v74h-44z" fill="#f4efe6" stroke="#17140f" stroke-width="3"/><path d="M-22 -30C-22 -62 0 -80 0 -80S22 -62 22 -30z" fill="${c3}" stroke="#17140f" stroke-width="3"/><circle cy="-6" r="11" fill="${c1}" stroke="#17140f" stroke-width="3"/><path d="M-22 22l-16 26h16zM22 22l16 26h-16z" fill="${c3}" stroke="#17140f" stroke-width="3"/></g>
+  ${L.map((l,i)=>`<text x="${W/2}" y="${H*.12+i*H*.09}" text-anchor="middle" font-family="${COND}" font-size="${fz2(l,W-30,.44,H*.1)}" fill="${c2}" stroke="#17140f" stroke-width="7" paint-order="stroke" stroke-linejoin="round" transform="rotate(-4 ${W/2} ${H*.12+i*H*.09})">${esc(l)}</text>`).join('')}
+  <rect y="${H*.86}" width="${W}" height="${H*.14}" fill="#17140f"/><text x="${W/2}" y="${H*.91}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${fz2(r.sub||'',W-30,.55,14)}" fill="#f4efe6">${esc(r.sub||'')}</text><text x="${W/2}" y="${H*.95}" text-anchor="middle" font-family="${SANS}" font-size="10" fill="${c2}">${r.tr.A.length} episodes, ${esc(r.rt)}</text>`;break}
+ case'anime':case'anime2':{const night=r.sk==='anime';let sl='';
+  if(night){for(let i=0;i<30;i++){const a=-Math.PI*(i/29),x=W/2+Math.cos(a)*H,y=H*.62+Math.sin(a)*H;sl+=`<path d="M${W/2} ${H*.62}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${c3}" stroke-width=".8" opacity=".25"/>`}
+   let sk='';let x=0;while(x<W){const w=14+R()*26,h=H*(.1+R()*.2);sk+=`<rect x="${x.toFixed(1)}" y="${(H*.8-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#05060d"/>`;for(let k=0;k<4;k++)sk+=`<rect x="${(x+3+R()*(w-8)).toFixed(1)}" y="${(H*.8-h+6+R()*(h-14)).toFixed(1)}" width="3" height="3" fill="${R()>.5?c3:c2}"/>`;x+=w+2}
+   g=`<defs><linearGradient id="ag${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060d"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#ag${id})"/>${sl}<circle cx="${W*.44}" cy="${H*.42}" r="${W*.27}" fill="${c2}"/><circle cx="${W*.44}" cy="${H*.42}" r="${W*.27}" fill="url(#ssDot)" opacity=".25"/>${sk}<rect y="${H*.8}" width="${W}" height="${H*.2}" fill="#05060d"/>
+   <text x="${W*.86}" y="${H*.06}" font-family="${SANS}" font-weight="700" font-size="${W*.085}" fill="#f4efe6" style="writing-mode:vertical-rl" letter-spacing="2">${esc(r.kat||'')}</text>
+   <text x="18" y="${H*.89}" font-family="${COND}" font-size="${fz2(T,W-36,.42,H*.075)}" letter-spacing="1" fill="#f4efe6">${esc(T.toUpperCase())}</text><text x="18" y="${H*.94}" font-family="${SANS}" font-size="10" fill="${c3}">${esc(r.rt)}</text>`}
+  else{let ln='';for(let i=0;i<7;i++){const x=W*(.1+i*.13),y=H*(.3+Math.sin(i*1.3)*.05);ln+=`<circle cx="${x.toFixed(1)}" cy="${(y+14).toFixed(1)}" r="22" fill="${c3}" opacity=".18"/><ellipse cx="${x.toFixed(1)}" cy="${(y+14).toFixed(1)}" rx="10" ry="13" fill="${c3}"/><path d="M${(x-6).toFixed(1)} ${(y+3).toFixed(1)}h12M${(x-6).toFixed(1)} ${(y+25).toFixed(1)}h12" stroke="${c2}" stroke-width="2"/>`}
+   let rf='';for(let i=0;i<6;i++){const x=i*W/5-20,h=H*(.08+R()*.06);rf+=`<path d="M${x.toFixed(1)} ${(H*.78).toFixed(1)}l30 -${h.toFixed(1)}l30 ${h.toFixed(1)}z" fill="${c2}"/><rect x="${(x+8).toFixed(1)}" y="${(H*.78).toFixed(1)}" width="44" height="${H*.1}" fill="${c2}"/><rect x="${(x+24).toFixed(1)}" y="${(H*.8).toFixed(1)}" width="10" height="12" fill="${c3}" opacity=".85"/>`}
+   g=`<defs><linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2a4d"/><stop offset=".55" stop-color="#e59a5c"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#pg${id})"/><path d="M0 ${H*.26}Q${W/2} ${H*.4} ${W} ${H*.24}" fill="none" stroke="${c2}" stroke-width="1.5"/>${ln}${rf}<rect y="${H*.86}" width="${W}" height="${H*.14}" fill="${c2}"/>
+   <text x="${W*.1}" y="${H*.06}" font-family="${SERIF}" font-size="${W*.075}" fill="#f4efe6" style="writing-mode:vertical-rl">${esc(r.kat||'')}</text><text x="${W/2}" y="${H*.925}" text-anchor="middle" font-family="${SERIF}" font-size="${fz2(T,W-30,.5,26)}" fill="#f4efe6">${esc(T.toLowerCase())}</text>`}break}
+ case'movie2':g=`<rect width="${W}" height="${H}" fill="${c1}"/><circle cx="${W*.72}" cy="${H*.22}" r="${W*.13}" fill="${c3}"/><circle cx="${W*.75}" cy="${H*.2}" r="${W*.13}" fill="${c1}" opacity=".0"/>
+  <path d="M0 ${H*.7}L${W*.3} ${H*.62}L${W*.55} ${H*.68}L${W} ${H*.6}V${H}H0z" fill="#1d2540"/><path d="M${W*.18} ${H*.66}V${H*.48}L${W*.42} ${H*.38}L${W*.66} ${H*.48}V${H*.66}z" fill="#05060d"/><rect x="${W*.26}" y="${H*.5}" width="${W*.32}" height="${H*.16}" fill="${c2}"/><path d="M${W*.26} ${H*.66}L${W*.06} ${H*.86}H${W*.78}L${W*.58} ${H*.66}z" fill="${c2}" opacity=".35"/><path d="M${W*.3} ${H*.66}c0-${H*.04} ${W*.06}-${H*.05} ${W*.12}-${H*.05}s${W*.12} ${H*.01} ${W*.12} ${H*.05}z" fill="#05060d"/>
+  <text x="${W/2}" y="${H*.1}" text-anchor="middle" font-family="${COND}" font-size="${fz2(T,W-30,.44,H*.09)}" letter-spacing="2" fill="${c3}">${esc(T.toUpperCase())}</text><text x="${W/2}" y="${H*.94}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="13" fill="${c3}">it only runs at night</text>`;break;
+ case'howto':{let fp='';for(let i=0;i<6;i++){const a=Math.PI*2*i/6-Math.PI/2,x=W/2+Math.cos(a)*W*.26,y=H*.55+Math.sin(a)*W*.26;fp+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="15" fill="${c2}" transform="rotate(${(i*60).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><text x="${(x+(Math.cos(a)*24)).toFixed(1)}" y="${(y+Math.sin(a)*24+5).toFixed(1)}" text-anchor="middle" font-family="${COND}" font-size="16" fill="${c3}">${i+1}</text>`}
+  let fl='';for(let i=0;i<9;i++)fl+=`<path d="M${W/2} ${H*.4}L${(i*W/8).toFixed(1)} ${H}" stroke="${c2}" stroke-width=".8" opacity=".25"/>`;
+  g=`<rect width="${W}" height="${H}" fill="${c1}"/>${fl}<circle cx="${W/2}" cy="${H*.55}" r="${W*.26}" fill="none" stroke="${c2}" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M${W/2+W*.26} ${H*.55}l-6 -10l12 0z" fill="${c2}"/>${fp}
+  <text x="20" y="${H*.12}" font-family="${COND}" font-size="${H*.095}" fill="${c2}">LEARN TO</text><text x="20" y="${H*.215}" font-family="${COND}" font-size="${fz2('BREAKDANCE',W-40,.42,H*.12)}" fill="${c3}" stroke="${c2}" stroke-width="5" paint-order="stroke">BREAKDANCE</text><text x="22" y="${H*.27}" font-family="${SERIF}" font-style="italic" font-size="17" fill="${c2}">${esc(r.sub||'')}</text>
+  <rect y="${H*.86}" width="${W}" height="${H*.14}" fill="${c2}"/><text x="${W/2}" y="${H*.935}" text-anchor="middle" font-family="${COND}" font-size="20" letter-spacing="2" fill="${c1}">${esc(r.rt.toUpperCase())}, ALL LEVELS</text>`;break}
+ case'homevhs':{let st='';for(let i=0;i<5;i++)st+=`<rect x="-40" y="${H*.2+i*26}" width="${W+80}" height="9" fill="${c2}" opacity=".5" transform="rotate(-20 ${W/2} ${H/2})"/>`;
+  g=`<rect width="${W}" height="${H}" fill="${c1}"/>${st}<text x="22" y="${H*.15}" font-family="${COND}" font-size="${H*.13}" fill="${c2}">T-120</text><text x="24" y="${H*.19}" font-family="${SANS}" font-weight="700" font-size="11" letter-spacing="4" fill="${c2}">HIGH GRADE, 6 HRS EP</text>
+  <g transform="rotate(-3 ${W/2} ${H*.48})"><rect x="${W*.12}" y="${H*.36}" width="${W*.76}" height="${H*.24}" fill="#fbf8f0"/>${[0,1,2,3].map(i=>`<path d="M${W*.16} ${H*.42+i*H*.045}H${W*.84}" stroke="#9fb3c8" stroke-width="1"/>`).join('')}<text x="${W*.17}" y="${H*.415}" font-family="${HAND}" font-size="17" fill="#2b2bb0">sat. morning</text><text x="${W*.17}" y="${H*.46}" font-family="${HAND}" font-size="17" fill="#2b2bb0">oct 17 '92</text><text x="${W*.17}" y="${H*.505}" font-family="${HAND}" font-size="15" fill="#2b2bb0">cartoons + commercials</text><text x="${W*.17}" y="${H*.55}" font-family="${HAND}" font-size="15" fill="#c1301a">DON'T TAPE OVER</text></g>`;break}
+ default:g=`<rect width="${W}" height="${H}" fill="${c1}"/>`}
+ return g}
+/* square-ish front art for CDs and tapes */
+function jcard(r,W,H){const{c1,c2,c3}=r,T=r.t;
+ if(r.sk==='jhome')return `<rect width="${W}" height="${H}" fill="${c1}"/>${[0,1,2,3,4].map(i=>`<path d="M14 ${H*.32+i*H*.13}H${W-14}" stroke="#9fb3c8" stroke-width="1"/>`).join('')}<rect width="${W}" height="${H*.2}" fill="${c2}"/><text x="14" y="${H*.14}" font-family="${COND}" font-size="${H*.13}" letter-spacing="2" fill="#f4efe6">C-90</text><text x="${W-14}" y="${H*.14}" text-anchor="end" font-family="${SANS}" font-size="9" letter-spacing="3" fill="#f4efe6">LOW NOISE</text>
+  <text x="18" y="${H*.42}" font-family="${HAND}" font-size="${fz2(T,W-30,.46,20)}" fill="#2b2bb0">${esc(T.toLowerCase())}</text><text x="18" y="${H*.555}" font-family="${HAND}" font-size="15" fill="#2b2bb0">sunday, march 5, 1989</text><text x="18" y="${H*.685}" font-family="${HAND}" font-size="15" fill="#2b2bb0">the whole show, both sides</text><text x="18" y="${H*.815}" font-family="${HAND}" font-size="15" fill="${c3}">#3 of 11</text>`;
+ return `<rect width="${W}" height="${H}" fill="${c1}"/><rect width="${W}" height="${H}" fill="url(#ssDot)" opacity=".18"/><rect y="${H*.62}" width="${W}" height="${H*.12}" fill="${c3}"/><text x="16" y="${H*.36}" font-family="${COND}" font-size="${fz2('FONTANA FREESTYLES',W-30,.42,H*.24)}" fill="${c2}" transform="skewX(-8)">FONTANA FREESTYLES</text><text x="18" y="${H*.56}" font-family="${SANS}" font-weight="700" font-size="13" letter-spacing="3" fill="${c2}">DJ KILO 9, 1997</text><text x="18" y="${H*.7}" font-family="${COND}" font-size="${H*.09}" letter-spacing="2" fill="${c1}">VOL. 1. SIDE B IS ALL BREAKS</text><text x="${W-16}" y="${H*.92}" text-anchor="end" font-family="${HAND}" font-size="15" fill="${c2}">dubbed on Sierra Ave</text>`}
+function hiphopSq(r){const{c1,c2,c3}=r;return `<rect width="300" height="300" fill="${c1}"/><rect x="0" y="0" width="300" height="300" fill="url(#ssDot)" opacity=".1"/><rect x="0" y="180" width="300" height="56" fill="${c3}"/><text x="20" y="120" font-family="${COND}" font-size="100" fill="${c2}" transform="skewX(-8)">ONTARIO</text><text x="20" y="172" font-family="${COND}" font-size="54" fill="${c2}" transform="skewX(-8)">AVE.</text><text x="150" y="172" font-family="${SANS}" font-weight="700" font-size="13" letter-spacing="2" fill="${c2}">WESTSIDE NINETY</text><text x="20" y="218" font-family="${COND}" font-size="26" letter-spacing="2" fill="${c1}">CD SINGLE, 4 VERSIONS</text><text x="20" y="280" font-family="${SANS}" font-size="10" fill="${c2}">NR-002, 1994</text>`}
+function frontArt(r){const m=r.m,[W,H]=VB[m],sp=r.sp||[W-40,40];let g='';
+ if(m==='cd'){const inner=r.sk==='hiphop'?hiphopSq(r):sleeveFront(r);g=`<rect width="${W}" height="${H}" rx="5" fill="#cfd5dc"/><svg x="36" y="0" width="300" height="300" viewBox="0 0 300 300">${inner}</svg><rect width="36" height="${H}" fill="#1b1d21" opacity=".85"/>${[0,1,2,3,4,5].map(i=>`<path d="M8 ${24+i*50}h20" stroke="#5b616a" stroke-width="2"/>`).join('')}${/crack/.test(JSON.stringify(r.wp))?`<path d="M${W} 6l-22 18l-8 -4l-14 20" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/>`:''}${SHEEN(W,H)}`}
+ else if(m==='cass')g=`<rect width="${W}" height="${H}" rx="8" fill="#d8dee4"/><svg x="10" y="10" width="${W-20}" height="${H-20}" viewBox="0 0 ${W-20} ${H-20}">${jcard(r,W-20,H-20)}</svg><rect x="1" y="1" width="${W-2}" height="${H-2}" rx="8" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>${SHEEN(W,H)}`;
+ else if(m==='vhs')g=`${poster(r,W,H)}<rect width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="6" opacity=".18"/>${r.rent?`<g transform="translate(14 ${H*.64}) rotate(-5)"><rect width="104" height="40" rx="20" fill="#fbf8f0" stroke="${'#c1301a'}" stroke-width="2"/><text x="52" y="18" text-anchor="middle" font-family="${COND}" font-size="14" letter-spacing="1" fill="#c1301a">${esc(r.rent.split(',')[0].toUpperCase())}</text><text x="52" y="31" text-anchor="middle" font-family="${SANS}" font-size="8.5" fill="#17140f">${esc((r.rent.split(',')[1]||'').trim())}, 2 nights</text></g><g transform="translate(${W-112} ${H*.86-34}) rotate(3)"><rect width="96" height="24" fill="#f2e14a"/><text x="48" y="16" text-anchor="middle" font-family="${COND}" font-size="13" letter-spacing="1" fill="#17140f">BE KIND, REWIND</text></g>`:''}`;
+ else{const band=m==='dvd'?['#111','DVD','#f4efe6']:m==='bd'?['#1f5fa8','BLU-RAY DISC','#fff']:['#b3202a','HD DVD','#fff'];const bh=m==='dvd'?22:30;
+  g=`<rect width="${W}" height="${H}" rx="8" fill="${band[0]}"/><svg x="8" y="${bh}" width="${W-16}" height="${H-bh-8}" viewBox="0 0 ${W-16} ${H-bh-8}">${poster(r,W-16,H-bh-8)}</svg><text x="${W/2}" y="${bh*.72}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="${m==='dvd'?11:13}" letter-spacing="3" fill="${band[2]}">${band[1]}</text>${SHEEN(W,H)}`}
+ return g+GRN(W,H)+STK(r,sp[0],sp[1])}
+function backArt(r){const m=r.m,[W,H]=VB[m],vid=isVid(r),{c1,c2,c3}=r;let g=`<rect width="${W}" height="${H}" rx="${m==='lp'||m==='vhs'?0:6}" fill="#efe9dc"/><text x="20" y="${Math.min(40,H*.16)}" font-family="${SERIF}" font-weight="700" font-size="${fz2(r.t,W-60,.5,18)}" fill="#17140f">${esc(r.t)}</text><text x="${W-18}" y="${Math.min(40,H*.16)}" text-anchor="end" font-family="${SANS}" font-size="9" fill="#17140f">${esc(r.cat)}</text>`;
+ if(vid){const sw=(W-60)/3;[c1,c2,c3].forEach((c,i)=>g+=`<rect x="${20+i*(sw+10)}" y="60" width="${sw}" height="${sw*.75}" fill="${c}"/><rect x="${20+i*(sw+10)}" y="60" width="${sw}" height="${sw*.75}" fill="url(#ssDot)" opacity=".2"/>`);
+  for(let i=0;i<8;i++)g+=`<rect x="20" y="${90+sw*.75+i*12}" width="${i%4===3?(W-40)*.6:W-40}" height="3.4" fill="#17140f" opacity=".3"/>`;
+  g+=`<text x="20" y="${H-70}" font-family="${SANS}" font-size="10" fill="#17140f">Running time: ${esc(r.rt)}</text><rect x="20" y="${H-58}" width="52" height="30" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="46" y="${H-39}" text-anchor="middle" font-family="${COND}" font-size="12" fill="#17140f">NOT RATED</text>`+Array.from({length:22},(_,i)=>`<rect x="${W-120+i*4.4}" y="${H-58}" width="${1+(i*7%3)}" height="30" fill="#17140f"/>`).join('')}
+ else{const tr=[...r.tr.A,...(r.tr.B||[])];tr.forEach((t,i)=>g+=`<text x="20" y="${70+i*Math.min(18,(H-110)/tr.length)}" font-family="${SANS}" font-size="10.5" fill="#17140f">${i+1}. ${esc(t)}</text>`)}
+ return g+`<text x="20" y="${H-12}" font-family="${SANS}" font-size="8.5" fill="#17140f">${esc(r.lb)}, ${r.y}</text>`+GRN(W,H)}
+function objArt(r){const m=r.m,{c1,c3}=r;
+ if(m==='vhs')return `<svg class="slvg" viewBox="0 0 300 300" role="img" aria-label="${esc(r.t)}, the tape"><rect x="10" y="72" width="280" height="156" rx="7" fill="#1b1b1d"/><rect x="10" y="72" width="280" height="156" rx="7" fill="url(#ssGrain)" opacity=".2"/><rect x="34" y="84" width="232" height="44" rx="2" fill="${r.sk==='homevhs'?'#fbf8f0':c1}"/><text x="46" y="112" font-family="${r.sk==='homevhs'?HAND:COND}" font-size="${r.sk==='homevhs'?15:18}" fill="${r.sk==='homevhs'?'#2b2bb0':'#f4efe6'}">${esc(r.sk==='homevhs'?"sat. morning oct 17 '92":r.t.toUpperCase())}</text><rect x="70" y="146" width="160" height="56" rx="6" fill="#0b0b0c" stroke="#3a3a3e" stroke-width="2"/><circle cx="110" cy="174" r="20" fill="#2b2b2e"/><circle cx="190" cy="174" r="14" fill="#2b2b2e"/><circle cx="110" cy="174" r="5" fill="#bfbfc4"/><circle cx="190" cy="174" r="5" fill="#bfbfc4"/><text x="150" y="220" text-anchor="middle" font-family="${COND}" font-size="12" letter-spacing="3" fill="#55555b">VHS</text></svg>`;
+ if(m==='cass')return `<svg class="slvg" viewBox="0 0 300 300" role="img" aria-label="${esc(r.t)}, the tape"><rect x="14" y="62" width="272" height="176" rx="10" fill="${r.sk==='jhome'?'#ece6da':'#2a2724'}"/><rect x="34" y="78" width="232" height="96" rx="4" fill="${r.sk==='jhome'?'#fbf8f0':'#e8442a'}"/><text x="46" y="102" font-family="${HAND}" font-size="15" fill="${r.sk==='jhome'?'#2b2bb0':'#17140f'}">${esc(r.t.toLowerCase())}</text><text x="46" y="124" font-family="${COND}" font-size="14" fill="#17140f">SIDE A</text><rect x="92" y="132" width="116" height="34" rx="17" fill="#17140f"/><circle cx="114" cy="149" r="11" fill="#f4efe6"/><circle cx="186" cy="149" r="11" fill="#f4efe6"/><path d="M84 238l14-36h104l14 36" fill="none" stroke="${r.sk==='jhome'?'#9b9488':'#55504a'}" stroke-width="2"/></svg>`;
+ const tint=m==='bd'?'#c9d8ec':m==='hd'?'#e6cfcf':'#dfe3e8';
+ return `<svg class="slvg" viewBox="0 0 300 300" role="img" aria-label="${esc(r.t)}, the disc"><defs><radialGradient id="dk${hsh(r.id)}"><stop offset=".3" stop-color="#f6f3ec"/><stop offset=".6" stop-color="${tint}"/><stop offset=".8" stop-color="#f2ebe0"/><stop offset="1" stop-color="${tint}"/></radialGradient></defs><circle cx="150" cy="150" r="140" fill="url(#dk${hsh(r.id)})" stroke="#17140f" stroke-width="1.5"/><circle cx="150" cy="150" r="104" fill="${c1}"/><circle cx="150" cy="150" r="104" fill="url(#ssDot)" opacity=".15"/><text x="150" y="98" text-anchor="middle" font-family="${COND}" font-size="${fz2(r.t,150,.44,22)}" fill="${c3}">${esc(r.t.toUpperCase())}</text><text x="150" y="214" text-anchor="middle" font-family="${SANS}" font-size="9" letter-spacing="2" fill="${c3}">${esc(MED[m].n.toUpperCase())}, ${esc(r.cat)}</text><circle cx="150" cy="150" r="24" fill="#efe9dc" stroke="#17140f" stroke-width="1"/><circle cx="150" cy="150" r="8" fill="#fbfaf6" stroke="#9aa3ad" stroke-width="1"/></svg>`}
+function art(r,v){if(r.m==='lp')return sleeve(r,v);if(v===2)return objArt(r);const[W,H]=VB[r.m];
+ return `<svg class="slvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.t)}, ${v===1?'back':'front'}">${v===1?backArt(r):frontArt(r)}</svg>`}
+/* the object in the card, with the thing inside peeking out */
+function objHTML(r){const m=r.m,[W,H]=VB[m],a=W/H,cw=Math.min(.84,a*.837),chh=cw/a,pc=x=>(x*100).toFixed(2)+'%',bot=.027,cy=bot+chh/2;let pk='';
+ if(m==='lp')pk=`<span class="dsk" style="--lc:${r.c1}"></span>`;
+ else if(m==='cd'||m==='dvd'||m==='bd'||m==='hd'){const d=m==='cd'?chh*.86:cw*.9;pk=`<span class="pk pk-disc ${m}" style="left:${pc(cw*(m==='cd'?.42:.45))};width:${pc(d)};bottom:${pc((cy-d/2)/.9)}"></span>`}
+ else if(m==='vhs'){const w=cw*.9,h=chh*.88;pk=`<span class="pk pk-vhs" style="left:${pc(cw*.46)};width:${pc(w)};height:${pc(h/.9)};bottom:${pc((cy-h/2)/.9)}"><i></i></span>`}
+ else if(m==='cass'){const w=cw*.86,h=w/1.6;pk=`<span class="pk pk-cass ${r.sk}" style="left:${pc(cw*.12)};width:${pc(w)};height:${pc(h/.9)};bottom:${pc((bot+chh*.5)/.9)}"><i></i></span>`}
+ return pk+`<span class="slv m-${m}" style="width:${pc(cw)};aspect-ratio:${a.toFixed(4)}">${art(r,0)}</span>`}
+
 const ssById=id=>SS.find(r=>r.id===id);
+const soldStk=(r,big)=>`<span class="sstk${big?' big':''}" aria-label="Sold"><span class="in"><small>Serious Cartoons</small><b>Sold</b><em>claimed ${fmtDug(r.soldOn||r.dug)}</em></span><i class="flap"></i></span>`;
 const SSK=(r,f)=>`ss-${r.id}-${f}`;
 const ssSmp=r=>r.ch.length?Math.max(10,Math.round(r.ch.length*2)):0;
-SS.forEach(r=>{
- CAT[SSK(r,'rec')]={n:`${r.t}, the record`,sp:`${r.a}, ${r.y}. ${r.mg} record, ${r.sg} sleeve`,c:'crate',p:r.p,pn:r.cat,ship:1,one:1,out:r.sold?1:0};
- if(r.cl){CAT[SSK(r,'cd')]={n:`${r.t}, CD rip`,sp:`${r.a}. Burned to CD-R, labeled by hand`,c:'crate',p:SSF.cd,pn:r.cat+'-CD',ship:1};
-  CAT[SSK(r,'rip')]={n:`${r.t}, digital rip`,sp:`${r.a}. 24-bit WAV and FLAC, split by track`,c:'crate',p:SSF.rip,pn:r.cat+'-D',one:2};
-  if(r.ch.length)CAT[SSK(r,'smp')]={n:`${r.t}, the samples`,sp:`${r.a}. ${r.ch.length} samples, WAV, with tempo and key`,c:'crate',p:ssSmp(r),pn:r.cat+'-S',one:2}}});
+const OBN={lp:'The record',cd:'The CD',cass:'The tape',vhs:'The tape',dvd:'The DVD',bd:'The Blu-ray',hd:'The HD DVD'};
+SS.forEach(r=>{const M=MED[r.m],ob=OBN[r.m];
+ CAT[SSK(r,'rec')]={n:`${r.t}, ${ob.toLowerCase()}`,sp:`${r.a}, ${r.y}. ${M.n}, ${M.g[0].toLowerCase()} ${r.mg}, ${M.g[1].toLowerCase()} ${r.sg}`,c:'crate',p:r.p,pn:r.cat,ship:1,one:1,out:r.sold?1:0};
+ if(r.cl){if(M.copy)CAT[SSK(r,'copy')]={n:`${r.t}, ${M.copy[0]}`,sp:`${r.a}. ${M.copy[1]}`,c:'crate',p:M.copy[2],pn:r.cat+'-C',ship:1};
+  CAT[SSK(r,'rip')]={n:`${r.t}, ${M.rip[0].toLowerCase()}`,sp:`${r.a}. ${M.rip[1]}`,c:'crate',p:M.rip[2],pn:r.cat+'-D',one:2};
+  if(r.ch.length)CAT[SSK(r,'smp')]={n:`${r.t}, the samples`,sp:`${r.a}. ${r.ch.length} samples, WAV${isVid(r)?'':', with tempo and key'}`,c:'crate',p:ssSmp(r),pn:r.cat+'-S',one:2}}});
 /* sleeves: each record gets its own era-correct cover, then wear on top */
 const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const rnd=seed=>()=>{seed=(seed*9301+49297)%233280;return seed/233280};
@@ -2628,67 +2827,83 @@ function sleeve(r,v){return `<svg class="slvg" viewBox="0 0 300 300" role="img" 
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ssDot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#000"/></pattern><filter id="ssRough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter><filter id="ssN" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .55 0"/></filter><pattern id="ssGrain" width="300" height="300" patternUnits="userSpaceOnUse"><rect width="300" height="300" filter="url(#ssN)"/></pattern><radialGradient id="ssGroove"><stop offset=".4" stop-color="#2a2724" stop-opacity="0"/><stop offset=".7" stop-color="#3b3733" stop-opacity=".6"/><stop offset=".72" stop-color="#141312" stop-opacity="0"/><stop offset=".95" stop-color="#3b3733" stop-opacity=".5"/><stop offset="1" stop-color="#141312" stop-opacity="0"/></radialGradient></defs></svg>`);
 /* waveform for a sample */
 function wave(seed,n=64){const R=rnd(hsh(seed));let b='';for(let i=0;i<n;i++){const env=Math.sin(Math.PI*(i+.5)/n)*.55+.45,h=Math.max(.08,(R()*.75+.25)*env)*34;b+=`<rect x="${(i*200/n+.6).toFixed(2)}" y="${(20-h/2).toFixed(1)}" width="${(200/n-1.4).toFixed(2)}" height="${h.toFixed(1)}" rx=".8"/>`}return `<svg class="wv" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><g fill="currentColor">${b}</g></svg>`}
-const SSV={c:'all',s:'dug'};
+const SSV={room:'records',c:'all',f:'all',s:'dug'};
 const fmtDug=d=>{const [y,m,dd]=d.split('-').map(Number);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+dd};
-function ssOffer(r){const bits=[];if(r.cl){bits.push(`rips from $${SSF.rip}`);if(r.ch.length)bits.push(`${r.ch.length} samples`)}return r.sold?(r.cl?`sold. ${bits.join(', ')} still here`:'sold'):r.cl?bits.join(', '):'the record only'}
-function ssCard(r){return `<li class="ssc${r.sold?' sold':''}"><a class="sl" href="#crate-${r.id}" aria-label="${esc(r.t)} by ${esc(r.a)}"><span class="dsk" style="--lc:${r.c1}"></span><span class="slv">${sleeve(r,0)}</span>${r.sold?'<span class="stamp3">Record sold</span>':''}</a>
- <div class="mt"><span class="ar">${esc(r.a)}</span><a href="#crate-${r.id}"><b>${esc(r.t)}</b></a><span class="gd" title="Record ${r.mg}, sleeve ${r.sg}">${r.mg}</span></div>
- <p class="pr2">${r.sold?`<em class="x">$${r.p}</em>`:`<em>$${r.p}</em>`}<span>${ssOffer(r)}</span></p><p class="yr">${r.nw&&!r.sold?'<span class="bdg r nw">Just dug</span>':''}${r.y}, ${esc(r.lb)}</p></li>`}
-function ssList(){let l=SS.filter(r=>SSV.c==='all'||(SSV.c==='new'?r.nw:r.g===SSV.c));const gi=g=>GRADES.indexOf(g);
+function ssOffer(r){const M=MED[r.m],bits=[];if(r.cl){bits.push(`rips from $${M.copy?Math.min(M.copy[2],M.rip[2]):M.rip[2]}`);if(r.ch.length)bits.push(`${r.ch.length} samples`)}return r.sold?(r.cl?`sold. ${bits.join(', ')} still here`:'sold'):r.cl?bits.join(', '):`the ${M.ob} only`}
+function ssCard(r){return `<li class="ssc${r.sold?' sold':''}"><a class="sl" href="#crate-${r.id}" aria-label="${esc(r.t)}, ${esc(MED[r.m].n)}">${objHTML(r)}${r.sold?soldStk(r,0):''}</a>
+ <div class="mt"><span class="ar">${esc(r.a)}</span><a href="#crate-${r.id}"><b>${esc(r.t)}</b></a><span class="gd" title="${MED[r.m].g[0]} ${r.mg}, ${MED[r.m].g[1].toLowerCase()} ${r.sg}">${r.mg}</span></div>
+ <p class="pr2">${r.sold?`<em class="x">$${r.p}</em>`:`<em>$${r.p}</em>`}<span>${ssOffer(r)}</span></p><p class="yr">${r.nw&&!r.sold?'<span class="bdg r nw">Just dug</span>':''}<b class="mf">${MED[r.m].n}</b>${r.y}, ${esc(r.lb)}</p></li>`}
+const inRoom=(r,k,f)=>MED[r.m].room===SSV.room&&(k==='all'||(k==='new'?r.nw:r.g===k))&&(f==='all'||r.m===f);
+function ssList(){let l=SS.filter(r=>inRoom(r,SSV.c,SSV.f));const gi=g=>GRADES.indexOf(g);
  return l.slice().sort((a,b)=>SSV.s==='low'?a.p-b.p:SSV.s==='high'?b.p-a.p:SSV.s==='old'?a.y-b.y:SSV.s==='grade'?gi(a.mg)-gi(b.mg):(b.dug>a.dug?1:b.dug<a.dug?-1:0)).sort((a,b)=>(a.sold||0)-(b.sold||0))}
-function drawSamples(){const l=ssList();$('#ssGrid').innerHTML=l.map(ssCard).join('')||'<li class="empty2">nothing in this crate right now. I am still digging.</li>';
- $('#ssCnt').textContent=`${l.length} record${l.length===1?'':'s'}`;$$('#ssDiv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===SSV.c));$('#ssSort').value=SSV.s;
- $('#ssFBv').textContent=SSV.c==='all'?'All':SSC.find(c=>c[0]===SSV.c)[1];$('#ssSBv').textContent=SSS.find(c=>c[0]===SSV.s)[1].replace('Price, ','')}
-function ssInit(){const cnt=k=>SS.filter(r=>k==='all'||(k==='new'?r.nw:r.g===k)).length;
- $('#ssDiv').innerHTML=SSC.filter(([k])=>cnt(k)).map(([k,l],i)=>`<button type="button" data-sc="${k}" aria-pressed="false" style="--r:${((i*37)%7-3)*.5}deg"><span>${l.toLowerCase()}</span><small>${cnt(k)}</small></button>`).join('');
+function drawDividers(){const cnt=k=>SS.filter(r=>inRoom(r,k,'all')).length;
+ $('#ssDiv').innerHTML=SSCR[SSV.room].filter(([k])=>cnt(k)).map(([k,l],i)=>`<button type="button" data-sc="${k}" aria-pressed="false" style="--r:${((i*37)%7-3)*.5}deg"><span>${l.toLowerCase()}</span><small>${cnt(k)}</small></button>`).join('');
+ $('#ssFmt').innerHTML=SSM[SSV.room].map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+ $('#ssLipL').textContent=SSV.room==='records'?'Serious Cartoons Records & Tapes':'Serious Cartoons, the cartoon aisle';
+ $$('#ssRooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===SSV.room))}
+function drawSamples(){const l=ssList(),vid=SSV.room==='cartoons';$('#ssGrid').innerHTML=l.map(ssCard).join('')||`<li class="empty2">nothing like that in the crates right now. I'm still digging.</li>`;
+ $('#ssCnt').textContent=`${l.length} ${vid?(l.length===1?'tape or disc':'tapes and discs'):(l.length===1?'record':'records')}`;$$('#ssDiv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===SSV.c));$('#ssSort').value=SSV.s;$('#ssFmt').value=SSV.f;
+ $('#ssFBv').textContent=SSV.c==='all'?'All':crateName(SSV.c);$('#ssMBv').textContent=SSV.f==='all'?'All':MED[SSV.f].n;$('#ssSBv').textContent=SSS.find(c=>c[0]===SSV.s)[1].replace('Price, ','')}
+function setRoom(k){if(SSV.room===k)return;SSV.room=k;SSV.c='all';SSV.f='all';drawDividers();drawSamples()}
+function ssInit(){
+ $('#ssRooms').innerHTML=ROOMS.map(([k,l,sub])=>`<button type="button" data-room="${k}" aria-pressed="false"><b>${l}</b><span>${sub}</span><small>${SS.filter(r=>MED[r.m].room===k).length}</small></button>`).join('');drawDividers();
  $('#ssSort').innerHTML=SSS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
- const nw=SS.filter(r=>r.nw);$('#digArt').innerHTML=nw.map((r,i)=>`<a class="fan" href="#crate-${r.id}" style="--i:${i}" aria-label="${esc(r.t)}">${sleeve(r,0)}</a>`).join('');
- $('#digL').innerHTML=nw.map(r=>`<li><a href="#crate-${r.id}"><b>${esc(r.t)}</b><span>${esc(r.a)}, ${r.y}</span><em>$${r.p}</em></a></li>`).join('');
+ const nw=SS.filter(r=>r.nw);const fw=nw.map(r=>{const a=VB[r.m][0]/VB[r.m][1];return Math.min(.42,.5*a)}),mw=Math.max(...fw),gap=(1-mw)/Math.max(1,nw.length-1);
+ $('#digArt').innerHTML=nw.map((r,i)=>{const a=VB[r.m][0]/VB[r.m][1],w=fw[i],h=w/a/.8;return `<a class="fan m-${r.m}" href="#crate-${r.id}" style="--i:${i};--mid:${(nw.length-1)/2};left:${(i*gap*100).toFixed(2)}%;width:${(w*100).toFixed(2)}%;height:${(h*100).toFixed(2)}%;top:${(12+(70-h*100)/2).toFixed(2)}%" aria-label="${esc(r.t)}">${art(r,0)}</a>`}).join('');
+ $('#digL').innerHTML=nw.map(r=>`<li><a href="#crate-${r.id}"><b>${esc(r.t)}</b><span>${esc(MED[r.m].n)}, ${esc(r.a)}, ${r.y}</span><em>$${r.p}</em></a></li>`).join('');
  drawSamples()}
-$('#samples').addEventListener('click',ev=>{const c=ev.target.closest('[data-sc]');if(c){SSV.c=c.dataset.sc;drawSamples();return}
- if(ev.target.closest('#digGo')){SSV.c='new';drawSamples();$('#ssTop').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
+$('#samples').addEventListener('click',ev=>{const rm=ev.target.closest('[data-room]');if(rm){setRoom(rm.dataset.room);return}const c=ev.target.closest('[data-sc]');if(c){SSV.c=c.dataset.sc;drawSamples();return}
+ if(ev.target.closest('#digGo')){SSV.room='records';drawDividers();SSV.c='new';SSV.f='all';drawSamples();$('#ssTop').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}});
 $('#ssSort').addEventListener('change',e=>{SSV.s=e.target.value;drawSamples()});
-$('#ssFB').addEventListener('click',()=>openSheet('crate',SSC.map(([k,l])=>[k,l,String(SS.filter(r=>k==='all'||(k==='new'?r.nw:r.g===k)).length)]).filter(o=>o[2]!=='0'),SSV.c,v=>{SSV.c=v;drawSamples()}));
+$('#ssFB').addEventListener('click',()=>openSheet('crate',SSCR[SSV.room].map(([k,l])=>[k,l,String(SS.filter(r=>inRoom(r,k,'all')).length)]).filter(o=>o[2]!=='0'),SSV.c,v=>{SSV.c=v;drawSamples()}));
+$('#ssMB').addEventListener('click',()=>openSheet('format',SSM[SSV.room].map(([k,l])=>[k,l,String(SS.filter(r=>inRoom(r,'all',k)).length)]).filter(o=>o[2]!=='0'),SSV.f,v=>{SSV.f=v;drawSamples()}));
+$('#ssFmt').addEventListener('change',e=>{SSV.f=e.target.value;drawSamples()});
 $('#ssSB').addEventListener('click',()=>openSheet('sort',SSS.map(([k,l])=>[k,l,'']),SSV.s,v=>{SSV.s=v;drawSamples()}));
 /* one record */
 const CR={id:'',v:0,f:'rec',pl:-1,tm:0};
-function crFmts(r){return [['rec','The record','one copy, '+(r.sold?'sold':'ships from San Bernardino'),r.p,!r.sold],['cd','CD rip','burned to a CD-R, hand-labeled, mailed',SSF.cd,!!r.cl],['rip','Digital rip','24-bit WAV and FLAC, cleaned, split by track',SSF.rip,!!r.cl],['smp','The samples',r.ch.length?`${r.ch.length} sounds I'd flip, WAV, tempo and key`:'none pulled from this one',ssSmp(r),!!(r.cl&&r.ch.length)]]}
-function crCallouts(r,v){const P=(x,y)=>[14+x*.24,14+y*.24];const sp={gospel:[262,272],jazz2:[262,190],funk:[262,272],library:[262,272],library2:[262,272],film:[44,272],latin:[262,272]}[r.sk]||[258,30];
+function crFmts(r){const M=MED[r.m],rows=[['rec',OBN[r.m],'one copy, '+(r.sold?'sold':'ships from San Bernardino'),r.p,!r.sold]];
+ if(M.copy)rows.push(['copy',M.copy[0],M.copy[1],M.copy[2],!!r.cl]);rows.push(['rip',M.rip[0],M.rip[1],M.rip[2],!!r.cl]);
+ rows.push(['smp','The samples',r.ch.length?(isVid(r)?`${r.ch.length} sound bites and pieces of score, WAV`:`${r.ch.length} sounds I'd flip, WAV, tempo and key`):'none pulled from this one',ssSmp(r),!!(r.cl&&r.ch.length)]);return rows}
+function crCallouts(r,v){const[W,H]=r.m==='lp'||v===2?[300,300]:VB[r.m];const sc=72/Math.max(W,H),x0=14+(72-W*sc)/2,y0=14+(72-H*sc)/2,P=(x,y)=>[x0+x*sc,y0+y*sc];
  const out=[];const slots={};const take=pref=>{for(const k of pref)if(!slots[k]){slots[k]=1;return k}return null};
- const add=(t,pt,pref)=>{const k=take(pref);if(k)out.push([t,pt,k])};
- if(v===0){add(r.w.ring,/clean/.test(r.w.ring)?P(3,3):P(24,150),['tl','bl']);
-  if(r.paid!=null)add(r.w.sticker,P(sp[0],sp[1]),sp[1]<150?(sp[0]>150?['tr','tl']:['tl','tr']):(sp[0]>150?['br','bl']:['bl','br']));
-  const w=r.w.seam;if(!/back|^clean$/.test(w)){const pt=/spine/.test(w)?P(2,190):/top/.test(w)?P(200,2):/corner/.test(w)?(/stain/.test(w)?P(6,294):P(294,294)):P(160,298);add(w,pt,pt[0]<50?['bl','br']:['br','bl'])}}
- else if(v===1&&/back/.test(r.w.seam))add(r.w.seam,P(230,250),['br','bl']);
+ const add=(t,pt,pref)=>{const k=take(pref);if(k)out.push([t,pt,k])};const q=pt=>pt[1]<50?(pt[0]>50?['tr','tl','br','bl']:['tl','tr','bl','br']):(pt[0]>50?['br','bl','tr','tl']:['bl','br','tl','tr']);
+ if(r.m==='lp'){const sp={gospel:[262,272],jazz2:[262,190],funk:[262,272],library:[262,272],library2:[262,272],film:[44,272],latin:[262,272]}[r.sk]||[258,30];
+  if(v===0){add(r.w.ring,/clean/.test(r.w.ring)?P(3,3):P(24,150),['tl','bl']);
+   if(r.paid!=null)add(r.w.sticker,P(sp[0],sp[1]),sp[1]<150?(sp[0]>150?['tr','tl']:['tl','tr']):(sp[0]>150?['br','bl']:['bl','br']));
+   const w=r.w.seam;if(!/back|^clean$/.test(w)){const pt=/spine/.test(w)?P(2,190):/top/.test(w)?P(200,2):/corner/.test(w)?(/stain/.test(w)?P(6,294):P(294,294)):P(160,298);add(w,pt,pt[0]<50?['bl','br']:['br','bl'])}}
+  else if(v===1&&/back/.test(r.w.seam))add(r.w.seam,P(230,250),['br','bl'])}
+ else if(v===0)r.wp.filter(w=>!/disc|tape clean/.test(w[0])).forEach(([t,x,y])=>{const pt=P(x,y);add(t,pt,q(pt))});
+ else if(v===2){const w=r.wp.find(w=>/disc/.test(w[0]));if(w)add(w[0],P(214,214),['br','bl'])}
  if(!out.length&&v!==0)return '';
  const E={tl:[10,9,3],tr:[90,9,97],bl:[10,91.5,3],br:[90,91.5,97]};
  const paths=out.map(([t,[x,y],k])=>{const[ex,ey,hx]=E[k];return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${ex} ${ey}H${hx}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".9" fill="#fff"/>`}).join('');
- const dim=v===0?'<path d="M92 14V86M90.6 15.4L92 14L93.4 15.4M90.6 84.6L92 86L93.4 84.6M87.5 14H93.5M87.5 86H93.5"/>':'';
- return `<svg class="cal" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#17140f" stroke-width=".25">${paths}${dim}</g></svg>`+out.map(([t,,k])=>`<span class="cl ${k}">${esc(t)}</span>`).join('')+(v===0?'<span class="cl dm">12⅜ in</span>':'')}
+ const dx=Math.min(95,x0+W*sc+4),y1=y0+H*sc;
+ const dim=v===0?`<path d="M${dx} ${y0}V${y1}M${dx-1.4} ${y0+1.4}L${dx} ${y0}L${dx+1.4} ${y0+1.4}M${dx-1.4} ${y1-1.4}L${dx} ${y1}L${dx+1.4} ${y1-1.4}M${dx-4.5} ${y0}H${dx+1.5}M${dx-4.5} ${y1}H${dx+1.5}"/>`:'';
+ return `<svg class="cal" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#17140f" stroke-width=".25">${paths}${dim}</g></svg>`+out.map(([t,,k])=>`<span class="cl ${k}">${esc(t)}</span>`).join('')+(v===0?`<span class="cl dm" style="right:${(100-dx).toFixed(1)}%">${MED[r.m].dim}</span>`:'')}
 function watchBuy(){const pg=document.querySelector('main.page:not([hidden])');const br=pg&&(pg.id==='crate'||pg.id==='item')&&pg.querySelector('.buyrow');document.body.classList.toggle('sb-on',!!br&&br.getBoundingClientRect().bottom<80)}
 addEventListener('scroll',()=>{if(document.body.classList.contains('on-crate')||document.body.classList.contains('on-item'))watchBuy()},{passive:true});
-function drawCrate(id){const r=ssById(id),box=$('#crateBox');stopChop();
+function drawCrate(id){const r=ssById(id),box=$('#crateBox');stopChop();const fresh=CR.id!==id;
  if(!r){box.innerHTML=`<div class="mx-hd"><div><p class="kk">Not in the crates</p><h1>not found</h1></div></div><p style="margin-top:20px"><a class="pill k" href="#sample-shop">Back to the sample shop</a></p>`;return null}
  const fm=crFmts(r);if(CR.id!==id){CR.id=id;CR.v=0;CR.f=(fm.find(f=>f[4])||fm[0])[0]}
  const cur=fm.find(f=>f[0]===CR.f),ok=fm.some(f=>f[4]),ck=SSK(r,CR.f),inBag=!!(CAT[ck]&&CAT[ck].one&&BAG.some(b=>b.k===ck));const on=r.on!=null?EV[r.on]:null;
  const callouts=crCallouts(r,CR.v);
  box.innerHTML=`<span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
  <a class="pill sm" href="#sample-shop">Back to the sample shop</a>
- <div class="pdp crp"><div class="gal"><div class="main v${CR.v}"><span class="stage2">${sleeve(r,CR.v)}</span>${r.sold&&CR.v===0?'<span class="stamp3">Record sold</span>':''}${callouts}</div>
-  <div class="thumbs">${['Front','Back','Record'].map((l,v)=>`<button type="button" data-cv="${v}" aria-pressed="${v===CR.v}" aria-label="${l}"><span class="stage2">${sleeve(r,v)}</span></button>`).join('')}</div></div>
- <div class="buy"><p class="kk">Crate: ${SSC.find(c=>c[0]===r.g)[1].toLowerCase()}, ${esc(r.cat)}</p><h1>${esc(r.t.toLowerCase())}</h1><p class="by">${esc(r.a)}, ${r.y}, ${esc(r.lb)}</p>
-  <dl class="grd"><div><dt>Record</dt><dd>${r.mg}</dd></div><div><dt>Sleeve</dt><dd>${r.sg}</dd></div><div><dt>Dug</dt><dd>${fmtDug(r.dug)}</dd></div></dl>
+ <div class="pdp crp m-${r.m}${fresh?' fresh':''}"><div class="gal"><div class="main v${CR.v}"><span class="stage2">${art(r,CR.v)}</span>${r.sold&&CR.v===0?soldStk(r,1):''}${callouts}</div>
+  <div class="thumbs">${['Front','Back',r.m==='lp'?'Record':r.m==='vhs'||r.m==='cass'?'Tape':'Disc'].map((l,v)=>`<button type="button" data-cv="${v}" aria-pressed="${v===CR.v}" aria-label="${l}"><span class="stage2">${art(r,v)}</span></button>`).join('')}</div></div>
+ <div class="buy"><p class="kk">${esc(crateName(r.g).toLowerCase())}, ${esc(MED[r.m].n)}, ${esc(r.cat)}</p><h1>${esc(r.t.toLowerCase())}</h1><p class="by">${r.sub?esc(r.sub)+'. ':''}${esc(r.a)}, ${r.y}, ${esc(r.lb)}</p>
+  <dl class="grd"><div><dt>${MED[r.m].g[0]}</dt><dd>${r.mg}</dd></div><div><dt>${MED[r.m].g[1]}</dt><dd>${r.sg}</dd></div><div><dt>Dug</dt><dd>${fmtDug(r.dug)}</dd></div></dl>
   <figure class="pnote"><blockquote>${esc(r.nt)}</blockquote><figcaption>found at ${esc(r.dp)}. <span class="sig">phantom</span></figcaption></figure>
-  <p class="lbl"><span>What you want</span></p><div class="fmts">${fm.filter(f=>f[4]||f[0]==='rec').map(([k,l,s,p,en])=>`<label class="fo${en?'':' dis'}"><input type="radio" name="crf" value="${k}"${k===CR.f?' checked':''}${en?'':' disabled'}><span><b>${l}</b><small>${en?esc(s):k==='rec'?'sold, the rips are still here':r.cl?esc(s):'not for sale. I can only sell the record on this one'}</small></span><em>${en?'$'+p:'—'}</em></label>`).join('')}</div>${r.cl?'':'<p class="fonote">Rips and samples aren’t for sale on this one. I can only sell the record itself.</p>'}
+  <p class="lbl"><span>What you want</span></p><div class="fmts">${fm.filter(f=>f[4]||f[0]==='rec').map(([k,l,s,p,en])=>`<label class="fo${en?'':' dis'}"><input type="radio" name="crf" value="${k}"${k===CR.f?' checked':''}${en?'':' disabled'}><span><b>${l}</b><small>${en?esc(s):k==='rec'?'sold, the rips are still here':esc(s)}</small></span><em>${en?'$'+p:'—'}</em></label>`).join('')}</div>${r.cl?'':'<p class="fonote">Rips and samples aren’t for sale on this one. I can only sell the ${MED[r.m].ob} itself.</p>'}
   ${ok?(inBag?`<div class="buyrow"><button class="pill" type="button" disabled>In your bag</button><button class="pill k" type="button" data-viewbag>View bag</button></div>`:`<div class="buyrow"><button class="pill r" type="button" data-cradd>Add to bag</button><button class="pill k" type="button" data-crbuy>Buy now</button></div>`):`<div class="buyrow"><button class="pill r" type="button" data-rsk2>Tell me when I find another</button></div>`}
-  <ul class="perks">${CR.f==='rec'?`<li>${svgI('M3 7h11v9H3zM14 10h4l3 3v3h-7')}<span>Ships from San Bernardino in a mailer with stiffeners. Free over $50</span></li><li>${svgI('M12 3v12M7 10l5 5 5-5M5 21h14')}<span>${r.cl?'The digital rip comes with it':'No digital copy with this one'}</span></li>`:CR.f==='cd'?`<li>${svgI('M3 7h11v9H3zM14 10h4l3 3v3h-7')}<span>Burned when you order, labeled by hand, mailed in 3 to 5 days</span></li>`:`<li>${svgI('M12 3v12M7 10l5 5 5-5M5 21h14')}<span>Ready to download the moment you pay, kept in your account</span></li>`}<li>${svgI('M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z')}<span>Straight to me, and back into the crates</span></li></ul>
+  <ul class="perks">${CR.f==='rec'?`<li>${svgI('M3 7h11v9H3zM14 10h4l3 3v3h-7')}<span>Ships from San Bernardino, packed to survive the trip. Free over $50</span></li><li>${svgI('M12 3v12M7 10l5 5 5-5M5 21h14')}<span>${r.cl?'The digital rip comes with it':'No digital copy with this one'}</span></li>`:CR.f==='copy'?`<li>${svgI('M3 7h11v9H3zM14 10h4l3 3v3h-7')}<span>Burned when you order, labeled by hand, mailed in 3 to 5 days</span></li>`:`<li>${svgI('M12 3v12M7 10l5 5 5-5M5 21h14')}<span>Ready to download the moment you pay, kept in your account</span></li>`}<li>${svgI('M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z')}<span>Straight to me, and back into the crates</span></li></ul>
  </div></div>
- ${r.ch.length?`<section class="chops" aria-labelledby="chH"><div class="stb"><h2 id="chH">the samples</h2><div class="tools"><span class="cnt">${r.ch.length} sounds, preview them free${r.cl?`, $${ssSmp(r)} for all of them`:''}</span></div></div>
+ ${r.ch.length?`<section class="chops" aria-labelledby="chH"><div class="stb"><h2 id="chH">the samples</h2><div class="tools"><span class="cnt">${r.ch.length} ${isVid(r)?'sound bites':'sounds'}, preview them free${r.cl?`, $${ssSmp(r)} for all of them`:''}</span></div></div>
   <ol class="chl">${r.ch.map(([n,w,bpm,key,len],i)=>`<li data-ch="${i}" style="--len:${len}s"><button class="ibtn" type="button" data-chp="${i}" aria-label="Preview ${esc(n)}">${icP(16)}</button><div class="cn"><b>${esc(n)}</b><span>${esc(w)}</span></div><span class="cw">${wave(r.id+i)}<span class="wvp">${wave(r.id+i)}</span><i class="ph2"></i></span><span class="cm"><em>${bpm?bpm+' bpm':'no tempo'}</em><em>${key==='none'?'no key':esc(key)}</em><em>0:${String(len).padStart(2,'0')}</em></span></li>`).join('')}</ol></section>`:''}
  ${on?`<a class="smpon" href="#record-${recId(r.on)}"><span class="cvb">${cover(on,64)}</span><span><small>I sampled this on</small><b>${esc(on.t)}</b><span>${esc(on.k)}, ${on.y}. Hear what I made with it.</span></span>${icP(18)}</a>`:''}
- <div class="acd"><details open><summary>Tracklist</summary><div class="in2 trk">${['A','B'].map(sd=>`<div><b>Side ${sd}</b><ol>${r.tr[sd].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div></details>
- <details><summary>How I grade</summary><div class="in2"><ul><li><b>NM</b>, near mint: looks and plays like new.</li><li><b>VG+</b>: light marks, plays clean.</li><li><b>VG</b>: some surface noise in quiet parts, nothing that skips.</li><li><b>VG-</b>: noise you will hear, still plays through clean of skips.</li><li><b>G+</b>: plays through with noise. Priced for the music, not the shine.</li></ul><p style="margin-top:10px">Every record gets cleaned and played start to finish before it goes up.</p></div></details>
- <details><summary>About rips and samples</summary><div class="in2">Rips are made from this exact copy, cleaned by hand, not from a stream. Samples are the parts I'd flip myself, cut on the beat and labeled with tempo and key. Rips and samples only go up on records I have the rights to sell.</div></details></div>
+ <div class="acd"><details open><summary>${isVid(r)?'What’s on it':'Tracklist'}</summary><div class="in2 trk">${r.tr.B?['A','B'].map(sd=>`<div><b>Side ${sd}</b><ol>${r.tr[sd].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join(''):`<div>${isVid(r)?`<b>${esc(r.rt)}</b>`:''}<ol>${r.tr.A.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`}</div></details>
+ <details><summary>How I grade</summary><div class="in2"><ul><li><b>NM</b>, near mint: looks and plays like new.</li><li><b>VG+</b>: light marks, plays clean.</li><li><b>VG</b>: some surface noise in quiet parts, nothing that skips.</li><li><b>VG-</b>: noise you will hear, still plays through clean of skips.</li><li><b>G+</b>: plays through with noise. Priced for the music, not the shine.</li></ul><p style="margin-top:10px">Everything gets cleaned and played or watched start to finish before it goes up. On tapes, VG means a few tracking lines; on discs, light marks that don’t skip.</p></div></details>
+ <details><summary>About rips and samples</summary><div class="in2">Rips and transfers are made from this exact copy, cleaned by hand, not from a stream. Samples are the parts I'd flip myself: drums, loops, dialogue, sound bites, cut clean and labeled. Rips and samples only go up on things I have the rights to sell.</div></details></div>
  ${ok?`<div class="stickybuy"><div><b>$${cur[4]?cur[3]:'—'}</b><span>${esc(cur[1])}, ${esc(r.t)}</span></div>${inBag?'<button class="pill k" type="button" data-viewbag>View bag</button>':'<button class="pill r" type="button" data-cradd>Add to bag</button>'}</div>`:''}`;
  return r}
 const svgI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -2720,7 +2935,7 @@ function route(){const h=location.hash.slice(1);let h2=h;if(h==='library'){ACC.t
  if(pg==='samples'){drawSamples();document.title='Sample Shop, Phantom Thrett'}
  if(pg==='crate'||pg==='item')requestAnimationFrame(watchBuy);
  if(pg==='crate'){const r=drawCrate(h.slice(6));document.title=r?`${r.t}, ${r.a}, Sample Shop`:'Not found, Sample Shop'}
- if(pg!=='crate')try{stopChop()}catch(e){}
+ if(pg!=='crate'){try{stopChop()}catch(e){}CR.id=''}
  if(pg==='item'){const it=drawItem(h.slice(5));document.title=it?`${it.n}, Phantom Thrett`:'Not found, Phantom Thrett'}
  if(pg==='moments')requestAnimationFrame(()=>{closePop();fitMap()});
  if(pg==='home'&&enter){enter=null;scrollTo(0,Math.round($('#home').offsetHeight*.55))}else scrollTo(0,0);
