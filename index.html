@@ -308,19 +308,50 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .mo-hd p{font-size:17px;line-height:1.5;max-width:42ch}
 .mo-hd .note{font:400 18px/1.35 var(--h);margin-top:12px;color:#4a3a26}
 /* the plan */
-.plan{position:relative;margin:44px 0 0;border:1.25px solid var(--ink);background:rgba(251,250,246,.55)}
-.plan svg{display:block;width:100%;height:auto}
+.plan{position:relative;margin:44px 0 0;border:1.25px solid var(--ink);background:#f4efe4}
+.map{position:relative;height:clamp(380px,46vw,620px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.map.zoomed{touch-action:none}
+.map.drag{cursor:grabbing}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .ov{position:absolute;inset:0;pointer-events:none}
+.ml{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.ml.city{font:400 15px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;color:#3a352c;paint-order:stroke}
+.ml.city::before{content:"";position:absolute;left:50%;top:-9px;width:5px;height:5px;margin-left:-2.5px;border:1px solid #3a352c;background:#f4efe4}
+.ml.big{font-size:19px;color:var(--ink)}
+.ml.r{transform:translate(0,-50%)}.ml.r::before{left:-12px;top:50%;margin:-2.5px 0 0}
+.ml.mtn{font:400 16px/1.2 var(--h);color:#6a5a40;letter-spacing:.2em;text-align:center}
+.ml.sea{font:400 19px/1.2 var(--h);color:#4a6170;letter-spacing:.3em}
+.ml.cty{font:400 12px/1 var(--d);letter-spacing:.34em;text-transform:uppercase;color:rgba(23,20,15,.45)}
+.ml.sh{width:30px;height:30px;display:grid;place-items:center;font:400 15px/1 var(--d);color:#f4efe6;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);padding-bottom:6px}
+.ml.sh.u{background:#f4efe4;color:var(--ink);clip-path:none;width:auto;height:auto;padding:3px 6px 1px;border:1.25px solid var(--ink);border-radius:3px}
+.mp{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer}
+.mp b{display:block;min-width:36px;height:30px;padding:4px 10px 0;border-radius:15px;background:#fbfaf6;box-shadow:0 0 0 1.5px var(--ink);font:400 19px/1 var(--d);letter-spacing:.04em;transition:background-color .15s}
+.mp i{display:block;width:1.25px;height:22px;background:var(--ink)}
+.mp i::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
+.mp span{position:absolute;top:100%;margin-top:10px;left:50%;transform:translateX(-50%);font:400 15px/1.15 var(--h);white-space:nowrap;text-align:center;background:rgba(244,239,228,.85);padding:0 4px}
+.mp:hover b,.mp.on b,.mp:focus-visible b,.mp[aria-expanded=true] b{background:var(--red)}
+.mp:focus-visible{outline:none}.mp:focus-visible b{box-shadow:0 0 0 2.5px var(--ink)}
+.ring{position:absolute;left:0;top:0;border:1.25px dashed rgba(23,20,15,.55);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ring em{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:400 15px/1 var(--h);font-style:normal;white-space:nowrap;color:#3a352c}
+.mctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.mctl button{width:42px;height:42px;border:0;border-radius:50%;background:#fbfaf6;box-shadow:0 0 0 1.25px var(--ink);font:400 24px/1 var(--d);cursor:pointer;display:grid;place-items:center}
+.mctl button:hover{background:#fff}
+.mleg{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;align-items:flex-end;gap:16px;background:rgba(244,239,228,.9);padding:8px 10px 6px;border:1px solid rgba(23,20,15,.4);pointer-events:none}
+.mleg .sb{display:grid;gap:4px;font:400 13px/1 var(--d);letter-spacing:.1em;text-transform:uppercase}
+.mleg .sb i{display:block;height:7px;border:1.25px solid var(--ink);border-top:0;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%) 0 100%/100% 3px no-repeat}
+.mleg .na{display:grid;justify-items:center;font:400 14px/1 var(--d)}
+.mleg .na svg{display:block;width:14px;height:20px}
+.pop{position:absolute;z-index:5;width:250px;background:#fbfaf6;border:1.25px solid var(--ink);box-shadow:0 20px 34px -22px rgba(40,28,14,.6);padding:12px 14px 12px;transform:translate(-50%,calc(-100% - 70px))}
+.pop[hidden]{display:none}
+.pop b{display:block;font:400 22px/1 var(--d);letter-spacing:.04em;text-transform:uppercase}
+.pop small{display:block;font:400 15px/1.2 var(--h);color:#4d4840;margin:3px 0 8px}
+.pop ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pop li button{width:100%;text-align:left;border:0;background:none;padding:6px 0;border-top:1px solid rgba(23,20,15,.15);cursor:pointer;font:400 15px/1.25 var(--t);display:flex;gap:8px}
+.pop li button em{font:400 15px/1.3 var(--d);font-style:normal;color:#a8321c;flex:none}
+.pop li button:hover{color:#a8321c}
+.pop .px{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;cursor:pointer;font:400 20px/1 var(--d)}
 .plan .cap{display:flex;justify-content:space-between;gap:12px;border-top:1.25px solid var(--ink);padding:10px 14px 8px;font:400 15px/1.2 var(--d);letter-spacing:.12em;text-transform:uppercase}
-.plan .cap .swipe{display:none;font-style:normal;color:#a8321c}
-@media(max-width:700px){.plan .cap .swipe{display:inline}}
 .plan .cap span:last-child{font:400 16px/1.2 var(--h);letter-spacing:0;text-transform:none}
-.pin3{cursor:pointer}
-.pin3 circle.b{fill:#fbfaf6;stroke:#17140f;stroke-width:1.5;transition:fill .15s}
-.pin3 text{font:400 20px/1 'League Gothic',Impact,sans-serif;fill:#17140f;pointer-events:none;paint-order:stroke;stroke:#ece3d2;stroke-width:6px;stroke-linejoin:round}
-.pin3 rect+circle+text{stroke:none}
-.pin3:hover circle.b,.pin3.on circle.b,.pin3:focus-visible circle.b{fill:#e8442a}
-.pin3:focus{outline:none}.pin3:focus-visible circle.b{stroke-width:3}
-/* filters */
 .mo-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:40px 0 18px}
 .mo-f b{font:400 22px/1 var(--d);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
 .mo-f button{min-height:40px;padding:3px 15px 0;border:0;border-radius:999px;background:transparent;box-shadow:0 0 0 1.25px var(--ink);font:400 19px/1 var(--d);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
@@ -359,8 +390,11 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
  .mo{margin:10px;padding:84px 16px 210px;min-height:calc(100svh - 20px)}
  .mo-hd{grid-template-columns:1fr;gap:14px}
  .plan{margin-top:30px;margin-inline:-6px}
- .psc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.psc::-webkit-scrollbar{display:none}
- .psc svg{width:820px;max-width:none}
+ .map{height:360px}
+ .ml.city{font-size:13px}.ml.big{font-size:15px}.ml.mtn,.ml.sea{font-size:14px}.ml.cty{display:none}
+ .mp span{font-size:13px}
+ .mleg{left:8px;bottom:8px;padding:6px 8px 4px;gap:10px}
+ .pop{width:220px}
  .plan .cap{flex-direction:column;gap:4px}
  .dets{grid-template-columns:1fr;gap:16px}
  .dt.big{grid-column:auto}.dt.big .ph{aspect-ratio:4/3}
@@ -521,6 +555,121 @@ svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 }
 @media(max-width:560px){.parts{grid-template-columns:1fr}}
 
+
+/* =================== LETTERS: the correspondence file =================== */
+.lt{position:relative;margin:20px;min-height:calc(100svh - 40px);border:1.25px solid var(--ink);padding:96px 4.5vw 170px;background:#f6f3ec;background-image:var(--grain),linear-gradient(rgba(52,86,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(52,86,120,.07) 1px,transparent 1px);background-size:auto,120px 120px,120px 120px}
+.lt .reg{position:absolute;width:16px;height:16px;opacity:.6}.lt .reg::before,.lt .reg::after{content:"";position:absolute;background:currentColor}.lt .reg::before{left:7.5px;top:0;width:1px;height:16px}.lt .reg::after{top:7.5px;left:0;height:1px;width:16px}
+.lt .kk{font:400 17px/1 var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.lt-hd{display:grid;grid-template-columns:auto minmax(0,420px);justify-content:space-between;align-items:end;gap:4vw}
+.lt-hd h1{font:800 clamp(90px,13vw,210px)/.84 var(--b);margin-top:12px}
+.lt-hd p{font-size:17px;line-height:1.5}
+.lt-hd .note{font:400 18px/1.35 var(--h);color:#4d4840;margin-top:10px}
+.lt-body{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:4vw;margin-top:52px;align-items:start}
+/* the index */
+.lidx{position:sticky;top:84px;border:1.25px solid var(--ink);background:rgba(255,255,255,.55)}
+.lidx .hd{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px 9px;border-bottom:1.25px solid var(--ink)}
+.lidx .hd b{font:400 22px/1 var(--d);letter-spacing:.06em;text-transform:uppercase}
+.lidx .hd span{font:400 15px/1 var(--h);color:#4d4840}
+.lidx ol{list-style:none;margin:0;padding:0}
+.lidx button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid rgba(23,20,15,.15);background:transparent;padding:12px 14px 11px;cursor:pointer;position:relative}
+.lidx li:last-child button{border-bottom:0}
+.lidx button:hover{background:rgba(23,20,15,.04)}
+.lidx button[aria-current=true]{background:#fbfaf6}
+.lidx button[aria-current=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.lidx .no{font:400 15px/1 var(--d);letter-spacing:.1em;color:var(--red);grid-row:span 2}
+.lidx .su{font:400 22px/1.05 var(--d);letter-spacing:.03em;text-transform:uppercase}
+.lidx .dt2{grid-column:2;font:400 15px/1.2 var(--h);color:#4d4840}
+.lidx .un{width:9px;height:9px;background:var(--ink);grid-row:span 2;align-self:center}
+.lidx .un.read{background:transparent;box-shadow:inset 0 0 0 1px rgba(23,20,15,.35)}
+/* the open letter */
+.letter{position:relative;background:#fff;border:1.25px solid var(--ink);box-shadow:0 30px 50px -34px rgba(40,28,14,.55);padding:44px 52px 34px}
+.letter::before{content:"";position:absolute;left:28px;top:0;bottom:0;border-left:1px solid rgba(232,68,42,.45)}
+.letter .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1.25px solid var(--ink);padding-bottom:16px}
+.letter .lh svg{height:46px;width:auto;display:block}
+.letter .lh dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 12px;font:400 15px/1.2 var(--d);letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.letter .lh dt{color:#6a655c}.letter .lh dd{margin:0}
+.letter h2{font:800 clamp(40px,4.4vw,64px)/.92 var(--b);margin:26px 0 18px}
+.letter .tx p{font-size:18px;line-height:1.7;color:#24201b;margin:0 0 16px;max-width:60ch}
+.letter .sig{font:800 40px/1 var(--b);margin:24px 0 4px}
+.letter .ps{font:400 19px/1.4 var(--h);color:#3a352c;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(23,20,15,.35)}
+.letter .enc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.letter .enc b{font:400 15px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#6a655c;margin-right:4px}
+.letter .draft{position:absolute;right:44px;bottom:150px;transform:rotate(-6deg);border:2px solid var(--red);color:var(--red);font:400 18px/1.05 var(--d);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px 4px;text-align:center;background:rgba(255,255,255,.85)}
+.letter .nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;border-top:1.25px solid var(--ink);padding-top:16px}
+.letter .nav .pill[disabled]{opacity:.35;pointer-events:none}
+.letter.flip{animation:lflip .35s ease both}
+@keyframes lflip{from{opacity:0;transform:translateY(10px)}}
+
+/* from the desk of: the rubber stamp at the end of every letter */
+.lcol{min-width:0;max-width:760px}
+.letter .lfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1.25px solid var(--ink)}
+.letter .lfoot .enc{margin:0}
+.letter .lfoot .desk{margin:-6px 6px -10px auto}
+.lnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.lnav span{font:400 17px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#4d4840}
+.arw{width:52px;height:52px;border-radius:50%;border:0;background:#fbfaf6;box-shadow:0 0 0 1.25px var(--ink);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background-color .15s,transform .15s}
+.arw:hover{background:var(--red)}
+.arw[data-step2="-1"]:hover{transform:translateX(-3px)}.arw[data-step2="1"]:hover{transform:translateX(3px)}
+.arw[disabled]{opacity:.3;pointer-events:none}
+.desk{position:relative;display:inline-grid;justify-items:center;gap:6px;padding:14px 20px 12px;color:var(--red);border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:-9px;transform:rotate(-5deg);mix-blend-mode:multiply;-webkit-mask-image:var(--inkmask);mask-image:var(--inkmask);-webkit-mask-size:220px 220px;mask-size:220px 220px}
+.desk small{font:400 14px/1 var(--d);letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.desk svg{display:block;width:170px;height:auto}
+.desk span{font:400 12px/1 var(--d);letter-spacing:.26em;text-transform:uppercase;padding-left:.26em;border-top:1.5px solid currentColor;padding-top:6px;width:100%;text-align:center}
+.letter.flip .desk{animation:thunk .5s cubic-bezier(.2,1.6,.4,1) .25s both}
+@keyframes thunk{0%{opacity:0;transform:rotate(-12deg) scale(1.6)}60%{opacity:1}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+.letter .smp{display:inline-block;margin-top:14px;font:400 16px/1.3 var(--h);color:#6a655c;border-bottom:1px dashed rgba(23,20,15,.35)}
+@media(max-width:900px){.desk svg{width:130px}.letter .lfoot{flex-direction:column;align-items:flex-start}.letter .lfoot .desk{margin:4px 0 -4px auto}}
+@media(prefers-reduced-motion:reduce){.letter.flip .desk{animation:none}}
+/* the reply card */
+.reply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:64px;border:1.25px solid var(--ink);background:#fbfaf6;box-shadow:0 30px 50px -34px rgba(40,28,14,.5);position:relative}
+.reply::before{content:"";position:absolute;left:50%;top:22px;bottom:22px;border-left:1px solid var(--ink)}
+.reply .l,.reply .r{padding:28px 30px 26px}
+.reply h2{font:800 clamp(44px,4.6vw,72px)/.9 var(--b)}
+.reply .l p{font-size:16px;line-height:1.5;color:#3a352c;margin-top:12px;max-width:40ch}
+.reply fieldset{border:0;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.reply legend{font:400 15px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#6a655c;margin-bottom:10px}
+.reply .ck2{display:flex;align-items:center;gap:10px;font:400 18px/1.2 var(--h);cursor:pointer}
+.reply .ck2 input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:1.25px solid var(--ink);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.reply .ck2 input:checked::after{content:"";width:14px;height:14px;background:linear-gradient(45deg,transparent 43%,var(--red) 44% 58%,transparent 59%),linear-gradient(-45deg,transparent 43%,var(--red) 44% 58%,transparent 59%)}
+.reply .ck2 input:focus-visible{outline:2px dashed var(--red);outline-offset:2px}
+.reply .r{display:flex;flex-direction:column}
+.reply .stp2{align-self:flex-end;width:92px;height:110px;background:var(--red);outline:3px dotted #fbfaf6;outline-offset:-5px;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font:400 30px/1 var(--d)}
+.reply .stp2 i{width:26px;height:26px;border-radius:50%;background:linear-gradient(var(--red),var(--red)) center/5px 15px no-repeat,linear-gradient(var(--red),var(--red)) center/15px 5px no-repeat,var(--ink)}
+.reply .addr{margin-top:auto;display:grid;gap:14px;padding-top:24px}
+.reply .addr label{font:400 15px/1 var(--d);letter-spacing:.12em;text-transform:uppercase;color:#6a655c}
+.reply .addr input{width:100%;min-height:46px;border:0;border-bottom:1.25px solid var(--ink);background:transparent;font:400 22px/1.2 var(--h);padding:4px 2px;border-radius:0}
+.reply .addr input:focus{outline:none;border-bottom-color:var(--red)}
+.reply .addr .line{height:0;border-bottom:1px solid rgba(23,20,15,.3)}
+.reply .addr .acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.reply .addr .acts .pill{flex:none;display:inline-block;height:46px;line-height:49px;padding:0 26px}
+.reply .addr .acts .msg{flex:1 1 200px;margin:0}
+.reply .msg{font:400 16px/1.3 var(--h);color:#a8321c;min-height:1.3em}
+.lt .tblock{background:#f6f3ec}
+@media(max-width:900px){
+ .lt{margin:10px;padding:84px 16px 210px;min-height:calc(100svh - 20px)}
+ .lt-hd{grid-template-columns:1fr;gap:14px}
+ .lt-body{grid-template-columns:1fr;gap:18px;margin-top:30px}
+ .lidx{position:static;border:0;background:none}
+ .lidx .hd{display:none}
+ .lidx ol{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 6px;margin:0 -16px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
+ .lidx ol::-webkit-scrollbar{display:none}
+ .lidx li{flex:none;scroll-snap-align:start}
+ .lidx button{width:auto;min-width:190px;border:1.25px solid var(--ink);background:rgba(255,255,255,.55)}
+ .lidx li:last-child button{border-bottom:1.25px solid var(--ink)}
+ .letter{padding:30px 20px 26px 30px}
+ .letter::before{left:14px}
+ .letter .lh{gap:12px}.letter .lh svg{height:38px}.letter .lh dl{font-size:13px;gap:4px 8px}
+ .letter .draft{position:static;display:inline-block;transform:rotate(-2deg);margin-top:16px}
+ .letter .tx p{font-size:17px}
+ .reply{grid-template-columns:1fr;margin-top:40px}
+ .reply::before{display:none}
+ .reply .r{border-top:1px dashed var(--ink)}
+ .reply .l,.reply .r{padding:22px 18px}
+ .reply .stp2{width:70px;height:84px;font-size:24px}
+ .reply .addr{padding-top:10px}
+ .lt .tblock{min-width:0;width:calc(100% + 2.5px)}.lt .tblock b{font-size:40px}
+}
+
 /* =================== other pages (next to build) =================== */
 .sheet{position:relative;min-height:calc(100svh - 40px);margin:20px;border:1.25px solid var(--ink);padding:110px 5vw 160px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
 .sheet .reg{position:absolute;width:16px;height:16px;opacity:.6}.sheet .reg::before,.sheet .reg::after{content:"";position:absolute;background:currentColor}.sheet .reg::before{left:7.5px;top:0;width:1px;height:16px}.sheet .reg::after{top:7.5px;left:0;height:1px;width:16px}
@@ -643,7 +792,7 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
   <span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
   <div class="id">
     <div><p class="kk">Drawing 02, station identification</p><h1 class="call" id="call">BUMP<span class="live2" aria-hidden="true"></span></h1><div class="dimx" aria-hidden="true"><span>call sign B-U-M-P, as in turn it up</span></div></div>
-    <div class="idr"><p class="nm">phantom power</p><p>A station run out of San Bernardino, on Dial and right here, radio and picture. Records from the archive, tapes from the store, and Phantom live from the studio every evening.</p><div class="acts"><button class="pill r" type="button" id="chListen" aria-pressed="false"><span class="live" aria-hidden="true"></span>Listen live</button><a class="pill g" href="#archive">Fly the archive</a></div></div>
+    <div class="idr"><p class="nm">phantom power</p><p>My station, run out of San Bernardino, on Dial and right here, radio and picture. Records from my archive, tapes from the store, and me live from the studio every evening.</p><div class="acts"><button class="pill r" type="button" id="chListen" aria-pressed="false"><span class="live" aria-hidden="true"></span>Listen live</button><a class="pill g" href="#archive">Fly the archive</a></div></div>
   </div>
 
   <div class="tuner" id="tuner">
@@ -682,11 +831,14 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
   <span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
   <div class="mo-hd"><div><p class="kk">Drawing 03, site plan and details</p><h1>moments</h1></div>
     <div><p>The store, the sets, the hospital room and the interviews. Everything that happened between the records, pinned to where it happened.</p><p class="note">tap a pin to jump to its detail.</p></div></div>
-  <figure class="plan"><div class="psc" id="psc"><svg id="planSvg" viewBox="0 0 1000 470" role="group" aria-label="Site plan: Los Angeles, San Bernardino and Indio along the 10"></svg></div>
-    <figcaption class="cap"><span>Site plan, the 10 east. Not to scale</span><span>venue spots on the IE circuit are approximate<i class="swipe"> swipe the plan</i></span></figcaption></figure>
+  <figure class="plan"><div class="map" id="map" role="group" aria-label="Map of Southern California from Los Angeles to Indio, with the places in my story pinned"><svg id="mapSvg" aria-hidden="true"></svg><div class="ov" id="mapOv"></div>
+      <div class="mctl"><button type="button" id="mzIn" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="mzOut" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="mzFit" aria-label="Show the whole map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="mleg" aria-hidden="true"><div class="sb"><span id="sbL">10 miles</span><i id="sbI"></i></div><div class="na"><svg viewBox="0 0 16 22"><path d="M8 1 L14 21 L8 16 L2 21 Z" fill="#17140f"/></svg>N</div></div>
+      <div class="pop" id="pop" hidden role="dialog" aria-label="Place"></div></div>
+    <figcaption class="cap"><span>Site plan: Los Angeles to Indio along the 10</span><span>drag to move, pinch or use + to zoom. venue spots on the IE circuit are approximate</span></figcaption></figure>
   <div class="mo-f" role="group" aria-label="Filter moments"><b>Details</b><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="store" aria-pressed="false">The store</button><button type="button" data-f="live" aria-pressed="false">Live</button><button type="button" data-f="life" aria-pressed="false">Life</button><button type="button" data-f="press" aria-pressed="false">Press</button><span id="moCount"></span></div>
   <ol class="dets" id="dets"></ol>
-  <div class="mo-end"><p>photos come out of the dropbox next. every moment gets its own sheet after that.</p><div class="acts"><a class="pill k" href="#archive">Fly the archive</a><a class="pill" href="#channel">Tune to BUMP</a></div></div>
+  <div class="mo-end"><p>photos are on the way. every moment gets its own page after that.</p><div class="acts"><a class="pill k" href="#archive">Fly the archive</a><a class="pill" href="#channel">Tune to BUMP</a></div></div>
   <div class="tblock"><b>03</b><span>Moments</span><span>Phantom Thrett, San Bernardino, CA</span><span>Sheet 4 of 7</span><span>9 details, 2017 to 2026</span></div>
 </div></main>
 
@@ -697,7 +849,7 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
     <p class="sub">Phantom Thrett <i>producer, emcee, vocalist, archivist. San Bernardino, since 2010.</i></p></header>
   <div class="ab-body">
     <aside class="ab-side">
-      <figure class="frm"><div class="box"><span>official portrait goes here, from the dropbox</span></div><div class="dv" aria-hidden="true"><b>19 in</b></div><div class="dh" aria-hidden="true"><b>13 in, the print size</b></div></figure>
+      <figure class="frm"><div class="box"><span>my official portrait goes here</span></div><div class="dv" aria-hidden="true"><b>19 in</b></div><div class="dh" aria-hidden="true"><b>13 in, the print size</b></div></figure>
       <section class="spec" aria-labelledby="spH"><div class="hd"><b id="spH">Spec sheet</b><span>at a glance</span></div><dl>
         <dt>Based</dt><dd>San Bernardino, CA, the 909</dd>
         <dt>Active</dt><dd>Since 2010, 21 records and counting</dd>
@@ -710,7 +862,7 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
     </aside>
     <article class="bio2" aria-label="Biography">
       <p>In the sprawling creative corridor stretching from Pomona to San Bernardino, few figures embody the spirit of the Southern California underground quite like Phantom Thrett. Active since 2010, the multidisciplinary artist, producer, vocalist, and self-described <span class="hl">archivist</span> has spent more than a decade quietly building one of the Inland Empire’s most textured and elusive catalogs.<span class="mn"><em>note 1</em>the archivist part is why this site is a timeline.</span></p>
-      <p>Operating under the ethos of “<span class="hl">The Remarkable Art Lifer</span>”, Phantom Thrett treats music less like a traditional commercial rollout and more like a living time capsule. His work moves fluidly across dusty boom-bap, avant-garde beat tapes, warm neo-soul, spoken-word poetry, and vintage R&amp;B. Often billed in his own liner notes as the “<span class="hl">most-known unknown</span>,” he has cultivated a fiercely independent presence, surfacing periodically with richly layered projects that reward deep, repeat listening.<span class="mn"><em>note 2</em>most-known unknown. the people who know, bump him.</span></p>
+      <p>Operating under the ethos of “<span class="hl">The Remarkable Art Lifer</span>”, Phantom Thrett treats music less like a traditional commercial rollout and more like a living time capsule. His work moves fluidly across dusty boom-bap, avant-garde beat tapes, warm neo-soul, spoken-word poetry, and vintage R&amp;B. Often billed in his own liner notes as the “<span class="hl">most-known unknown</span>,” he has cultivated a fiercely independent presence, surfacing periodically with richly layered projects that reward deep, repeat listening.<span class="mn"><em>note 2</em>most-known unknown. the people who know, bump me.</span></p>
       <p>Across an expansive discography that includes early limited-run cassettes like Free Lance Fresh (2015) and Oftzen Gardens (2016), alongside acclaimed digital releases such as Loose Leaves (2011), Broken Winter (2013), The Speed of Things (2020), STONE ROLLING (2024) and THE GOOD FIGHT EP with $in (2025), Phantom Thrett balances raw, sample-heavy production with introspective storytelling. Whether crafting standalone instrumental suites or trading verses and hooks with fellow underground staples like Waju and Radius (Etc. ChicaGOAT), his sound captures the grit, sun-bleached nostalgia, and restless creativity of <span class="hl">the 909</span>.<span class="mn"><em>note 3</em>every one of these is in the archive. <a href="#archive">fly it.</a></span></p>
       <p>Beyond the studio, Phantom Thrett remains an essential pillar of the regional live circuit. He opened and co-owned (with Gilead7) a record store called <span class="hl">Serious Cartoons</span> in San Bernardino that operated as a community safe space and cultural hub from 2017–2021. Without a doubt a familiar force at cornerstone Inland Empire gatherings and creative spaces, including Beat Cinema, Sole Alley, and Creative Grounds, he brings the same curatorial energy to his live sets and visual projects as he does to his records.<span class="mn"><em>note 4</em>the store and the sets are pinned on the <a href="#moments">site plan</a>.</span></p>
       <p>More than fifteen years into his journey, Phantom Thrett stands as both a guardian of classic underground aesthetics and an artist perpetually in transit toward his next sonic experiment. And that’s Remarkable.</p>
@@ -718,7 +870,7 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
     </article>
   </div>
   <div class="ab-row">
-    <section class="ab-box" aria-labelledby="misH"><div class="hd"><b id="misH">Mission</b><span>in his words</span></div><div class="bd"><div class="tbw">mission statement to be written by Phantom</div></div></section>
+    <section class="ab-box" aria-labelledby="misH"><div class="hd"><b id="misH">Mission</b><span>in my words</span></div><div class="bd"><div class="tbw">my mission statement goes here</div></div></section>
     <section class="ab-box" aria-labelledby="pplH"><div class="hd"><b id="pplH">The people</b><span>who's on the records</span></div><div class="bd"><ul class="ppl"><li><b>Gilead7</b><span>Crystal Radio, Serious Cartoons</span></li><li><b>Waju</b><span>STONE ROLLING</span></li><li><b>$in</b><span>The Good Fight</span></li><li><b>Radius</b><span>Etc. ChicaGOAT</span></li></ul></div></section>
     <section class="ab-box" aria-labelledby="bkH"><div class="hd"><b id="bkH">Booking &amp; press</b><span>sets, features, interviews</span></div><div class="bd"><form class="bk" id="bkF"><label for="bkN">Name</label><input id="bkN" autocomplete="name"><label for="bkE">Email</label><input id="bkE" type="email" autocomplete="email"><label for="bkT">What for</label><select id="bkT"><option>A live set</option><option>A feature or production</option><option>Press or an interview</option><option>Something else</option></select><label for="bkM">Details</label><textarea id="bkM"></textarea><button class="pill r" type="submit">Send the request</button><p class="msg" id="bkMsg" role="status"></p></form></div></section>
   </div>
@@ -729,7 +881,7 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
 <main class="page" id="shop" data-page="shop" hidden><div class="sh2">
   <span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
   <div class="sh-hd"><div><p class="kk">Drawing 04, parts list</p><h1>shop</h1></div>
-    <div><p>Records, a tee and prints, straight from him. No label in the middle, and checkout goes through Clear.</p><p class="note">the slip in the corner is your bag.</p></div></div>
+    <div><p>Records, a tee and prints, straight from me. No label in the middle, and checkout goes through Clear.</p><p class="note">the slip in the corner is your bag.</p></div></div>
   <div class="sh-sec"><b>In stock</b><span id="shCount"></span></div>
   <ul class="parts" id="partsIn"></ul>
   <div class="sh-sec"><b>The sold-out shelf</b><span>gone, but they stay on display</span></div>
@@ -738,6 +890,25 @@ body{background-color:#f3f0e8;background-image:var(--grain),linear-gradient(rgba
 </div></main>
 
 <div class="slipw" id="slipW" hidden><aside class="slip" role="dialog" aria-modal="true" aria-labelledby="slipH"><div class="hd"><div><span>Order slip</span><b id="slipH">your bag</b></div><button class="x" type="button" id="slipX" aria-label="Close the bag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="slipBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside></div>
+
+<!-- =================== LETTERS =================== -->
+<main class="page" id="letters" data-page="letters" hidden><div class="lt">
+  <span class="reg" style="left:14px;top:14px"></span><span class="reg" style="right:14px;top:14px"></span><span class="reg" style="left:14px;bottom:14px"></span>
+  <div class="lt-hd"><div><p class="kk">Drawing 06, correspondence file</p><h1>letters</h1></div>
+    <div><p>Notes from the studio, sent to the list and kept here. New records go out to the list first, and so does word when BUMP is going live.</p><p class="note">the reply card at the bottom puts you on the list.</p></div></div>
+  <div class="lt-body">
+    <nav class="lidx" aria-label="Letters on file"><div class="hd"><b>On file</b><span id="ltCount"></span></div><ol id="ltIdx"></ol></nav>
+    <div class="lcol"><article class="letter" id="letter" aria-live="polite"></article><nav class="lnav" id="ltNav" aria-label="Previous and next letter"></nav></div>
+  </div>
+  <section class="reply" aria-labelledby="rpH">
+    <div class="l"><h2 id="rpH">write back</h2><p>Put yourself on the list. Nothing gets sold or shared, and every letter has a way off it.</p>
+      <fieldset><legend>Send me</legend><label class="ck2"><input type="checkbox" checked id="rp1">new records, before anyone else</label><label class="ck2"><input type="checkbox" checked id="rp2">a heads-up when BUMP goes live</label><label class="ck2"><input type="checkbox" id="rp3">the long letters, a few times a year</label></fieldset></div>
+    <form class="r" id="rpF"><span class="stp2" aria-hidden="true"><i></i>909</span>
+      <div class="addr"><label for="rpN">Name</label><input id="rpN" autocomplete="given-name" placeholder="what should I call you"><label for="rpE">Email</label><input id="rpE" type="email" autocomplete="email" placeholder="you@example.com"><span class="line" aria-hidden="true"></span>
+        <div class="acts"><button class="pill r" type="submit">Mail it</button><p class="msg" id="rpM" role="status"></p></div></div></form>
+  </section>
+  <div class="tblock"><b>06</b><span>Letters</span><span>Phantom Thrett, San Bernardino, CA</span><span>Sheet 7 of 7</span><span>Sample letters for now</span></div>
+</div></main>
 
 <!-- =================== the other pages =================== -->
 <main class="page" id="stub" data-page="stub" hidden><div class="sheet" id="stubBox">
@@ -755,6 +926,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,eo=t=>1-Math.pow(1-t,3);
 const PLAY='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>',PAUSE='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+(function(){try{const c=document.createElement('canvas');c.width=c.height=220;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,220,220);x.globalCompositeOperation='destination-out';for(let i=0;i<900;i++){x.globalAlpha=Math.random()*.9;const r=Math.random()<.93?Math.random()*1.4+.3:Math.random()*4+1.5;x.beginPath();x.arc(Math.random()*220,Math.random()*220,r,0,7);x.fill()}for(let i=0;i<14;i++){x.globalAlpha=.25+Math.random()*.35;x.fillRect(Math.random()*220,Math.random()*220,Math.random()*60+10,Math.random()*2+1)}document.documentElement.style.setProperty('--inkmask',`url(${c.toDataURL()})`)}catch(e){}})();
 (function(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d'),d=x.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const v=120+Math.random()*135;d.data[i]=v;d.data[i+1]=v*.97;d.data[i+2]=v*.92;d.data[i+3]=Math.random()<.5?18:8}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}catch(e){}})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -800,12 +972,12 @@ const EV=[
  {y:2015,t:'Free Lance Fresh',k:'Cassette',kind:'tape',n:'An early limited-run cassette.'},
  {y:2016,t:'Blair Park',k:'Instrumentals',n:'An instrumental suite.'},
  {y:2016,t:'Oftzen Gardens',k:'Instrumentals',n:'Slowed-down 90s hip-hop, trip-hop, jazz and lo-fi synthpop. Made for a walk in the park.'},
- {y:2017,t:'Serious Cartoons opens',k:'Moment',kind:'photo',ph:'ph1',n:'Phantom and Gilead7 open Serious Cartoons Records & Tapes at 3150 N E St: vinyl, tapes and comic books.'},
+ {y:2017,t:'Serious Cartoons opens',k:'Moment',kind:'photo',ph:'ph1',n:'Gilead7 and I open Serious Cartoons Records & Tapes at 3150 N E St: vinyl, tapes and comic books.'},
  {y:2018,t:'Delirium',k:'Instrumentals',n:'An instrumental suite.'},
  {y:2018,t:'Live at Beat Cinema',k:'Live',kind:'tix',n:'A set at Beat Cinema, a cornerstone of the Inland Empire circuit.'},
  {y:2019,t:'26th Hour',k:'Album',n:'Twelve tracks, released the same day as its retrograde twin.'},
  {y:2019,t:'26th Hour (retrograde)',k:'Album',n:'The twin: fifteen tracks, out June 10, 2019.'},
- {y:2019,t:'Coachella',k:'Live',kind:'band',n:'Phantom takes the 909 to Indio.'},
+ {y:2019,t:'Coachella',k:'Live',kind:'band',n:'I take the 909 to Indio.'},
  {y:2020,t:'The Speed of Things',k:'Album',n:'An acclaimed digital release.'},
  {y:2020,t:'Electric Feelings',k:'Album',n:'A digital release.'},
  {y:2021,t:'Loose Leaves 2',k:'Album',n:'Ten years on, back to Loose Leaves.'},
@@ -816,12 +988,12 @@ const EV=[
  {y:2022,t:'8th Life',k:'Album',n:'A digital release.'},
  {y:2022,t:'Live at Sole Alley',k:'Live',kind:'tix',n:'A set at Sole Alley.'},
  {y:2023,t:'Live at Creative Grounds',k:'Live',kind:'tix',n:'A set at Creative Grounds.'},
- {y:2023,t:'STONE ROLLING',k:'Album',cv:'sr',n:'Phantom Thrett and Waju, together on one album from start to finish.',buy:['cd','Add the CD, $25']},
- {y:2023,t:'ROOM 740',k:'EP',cv:'rm',n:'Seven songs in seven days, recorded in room 740 at California Hospital after Phantom was hit by a car. He lived to tell it.'},
+ {y:2023,t:'STONE ROLLING',k:'Album',cv:'sr',n:'Waju and me, together on one album from start to finish.',buy:['cd','Add the CD, $25']},
+ {y:2023,t:'ROOM 740',k:'EP',cv:'rm',n:'Seven songs in seven days, recorded in room 740 at California Hospital after I was hit by a car. I lived to tell it.'},
  {y:2024,t:'Selected Works (2011-2021)',k:'Compilation',cv:'sw',n:'A decade of the archive in one place, sixteen tracks.',buy:['sw','Add it, $15']},
- {y:2025,t:'THE GOOD FIGHT',k:'EP',cv:'gf',n:'Five songs to welcome in 2025. Produced entirely by $in; written and performed by Phantom Thrett.',buy:['gf','Add it, name your price']},
+ {y:2025,t:'THE GOOD FIGHT',k:'EP',cv:'gf',n:'Five songs to welcome in 2025. Produced entirely by $in, written and performed by me.',buy:['gf','Add it, name your price']},
  {y:2025,t:"That's Hip-Hop, episode 174",k:'Press',kind:'mic',n:'An interview about Serious Cartoons, STONE ROLLING and the archive.'},
- {y:2026,t:'The archive comes home',k:'Moment',kind:'phone',n:'The catalog moves off Bandcamp to this site, and BUMP, Phantom Power, goes on air at 90.9 on Dial.'}];
+ {y:2026,t:'The archive comes home',k:'Moment',kind:'phone',n:'My catalog moves off Bandcamp to here, and BUMP, Phantom Power, goes on air at 90.9 on Dial.'}];
 EV.forEach((e,i)=>{e.i=i;e.id='e'+i;if(!e.kind)e.kind='rec'});
 const PRICE={cd:['Stone Rolling, CD',25],sw:['Selected Works',15],gf:['The Good Fight',0]};
 
@@ -931,7 +1103,7 @@ $('#bagB').addEventListener('click',()=>openSlip());
 
 
 /* =================== BUMP =================== */
-const LOG=[[6,'Morning tape','Beat tapes from the archive, front to back','Audio'],[9,'Selected Works hour','A decade of the catalog, one side at a time','Audio'],[12,'Serious Cartoons sessions','Records pulled from the old store crates','Audio'],[15,'Beat tapes','Instrumentals, no talking','Audio'],[18,'Live from the studio','Phantom, live, with whoever stops by','Video'],[21,'Late tape','Slow ones until morning','Audio']];
+const LOG=[[6,'Morning tape','Beat tapes from the archive, front to back','Audio'],[9,'Selected Works hour','A decade of the catalog, one side at a time','Audio'],[12,'Serious Cartoons sessions','Records pulled from the old store crates','Audio'],[15,'Beat tapes','Instrumentals, no talking','Audio'],[18,'Live from the studio','Me, live, with whoever stops by','Video'],[21,'Late tape','Slow ones until morning','Audio']];
 const h12=h=>`${h%12||12} ${h<12?"AM":"PM"}`;
 const h12m=d=>{let h=d.getHours(),m=d.getMinutes();return `${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 function drawLog(){const d=new Date(),hr=d.getHours()+d.getMinutes()/60;let cur=0;LOG.forEach((l,i)=>{if(hr>=l[0])cur=i});if(hr<6)cur=LOG.length-1;
@@ -960,44 +1132,88 @@ setTune();drawLog();setInterval(drawLog,30000);
 
 /* =================== MOMENTS =================== */
 const MOM=[
- {n:1,y:2017,f:'store',t:'Serious Cartoons opens',pl:'3150 N E St, San Bernardino',at:'sb',ph:'ph1',big:1,x:'Phantom and Gilead7 open Serious Cartoons Records & Tapes: new and used vinyl, tapes and comic books, and for four years a safe space and a hub for the 909.'},
+ {n:1,y:2017,f:'store',t:'Serious Cartoons opens',pl:'3150 N E St, San Bernardino',at:'sb',ph:'ph1',big:1,x:'Gilead7 and I open Serious Cartoons Records & Tapes: new and used vinyl, tapes and comic books, and for four years a safe space and a hub for the 909.'},
  {n:2,y:2018,f:'live',t:'Live at Beat Cinema',pl:'Beat Cinema, the IE circuit',at:'c1',ph:'ph2',x:'A set at Beat Cinema, one of the cornerstone gatherings on the Inland Empire circuit.'},
- {n:3,y:2019,f:'live',t:'Coachella',pl:'Indio, California',at:'indio',ph:'ph3',x:'Phantom takes the 909 to Indio and plays Coachella.'},
+ {n:3,y:2019,f:'live',t:'Coachella',pl:'Indio, California',at:'indio',ph:'ph3',x:'I take the 909 to Indio and play Coachella.'},
  {n:4,y:2021,f:'store',t:'Serious Cartoons closes',pl:'3150 N E St, San Bernardino',at:'sb',ph:'ph5',x:'After four years as a record store, a safe space and a hub for the 909, the doors close.'},
  {n:5,y:2022,f:'live',t:'Live at Sole Alley',pl:'Sole Alley, the IE circuit',at:'c2',ph:'ph4',x:'A set at Sole Alley.'},
  {n:6,y:2023,f:'live',t:'Live at Creative Grounds',pl:'Creative Grounds, the IE circuit',at:'c3',ph:'ph2',x:'A set at Creative Grounds.'},
- {n:7,y:2023,f:'life',t:'Room 740',pl:'California Hospital, downtown LA',at:'la',ph:'ph7',x:'Hit by a car, Phantom records seven songs in seven days from room 740. He lived to tell it, and the EP carries the room number.',act:['#archive','Hear the EP']},
+ {n:7,y:2023,f:'life',t:'Room 740',pl:'California Hospital, downtown LA',at:'la',ph:'ph7',x:'Hit by a car, I record seven songs in seven days from room 740. I lived to tell it, and the EP carries the room number.',act:['#archive','Hear the EP']},
  {n:8,y:2025,f:'press',t:"That's Hip-Hop, episode 174",pl:'On the podcast',ph:'ph6',x:'An interview about Serious Cartoons, STONE ROLLING, overcoming adversity and music freedom.',link:'https://www.buzzsprout.com/2124473/episodes/18735742-174-phantom-thrett-interview-serious-cartoons-stone-rolling-overcoming-adversity-music-freedom'},
- {n:9,y:2026,f:'life',t:'The archive comes home',pl:'Right here, and on BUMP',ph:'ph5',x:'The catalog moves off Bandcamp to this site, and BUMP, Phantom Power, goes on air on Dial.',act:['#channel','Tune to BUMP']}];
-const PLACES={la:{x:150,y:300,lab:'Los Angeles',sub:'California Hospital'},sb:{x:560,y:205,lab:'San Bernardino',sub:'3150 N E St',left:1},indio:{x:880,y:350,lab:'Indio',sub:'Coachella'},c1:{x:440,y:150,sub:'Beat Cinema'},c2:{x:648,y:150,sub:'Sole Alley'},c3:{x:668,y:322,sub:'Creative Grounds'}};
-function drawPlan(){const sv=$('#planSvg');const nums={};MOM.forEach(m=>{if(m.at)(nums[m.at]=nums[m.at]||[]).push(m.n)});
- let g=`<defs><pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#17140f" stroke-width=".7" opacity=".35"/></pattern></defs>`;
- g+=`<g fill="none" stroke="#17140f" stroke-linecap="round">`;
- g+=`<path d="M40,500 Q60,420 30,360 Q10,330 0,320" stroke-width="1" opacity=".5"/><text x="18" y="458" font-size="18" fill="#17140f" stroke="none" style="font-family:'Architects Daughter',cursive" transform="rotate(-70 18 458)">pacific</text>`;
- g+=`<path d="M450,70 Q520,40 600,70 Q700,100 760,80" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/><text x="580" y="56" font-size="17" fill="#17140f" stroke="none" style="font-family:'Architects Daughter',cursive">san bernardino mountains</text>`;
- g+=`<path d="M20,312 C260,300 430,232 560,222 S760,300 980,372" stroke-width="7" stroke="#fbfaf6"/><path d="M20,312 C260,300 430,232 560,222 S760,300 980,372" stroke-width="2.2"/><path d="M20,312 C260,300 430,232 560,222 S760,300 980,372" stroke-width="1" stroke-dasharray="10 10" stroke="#fbfaf6"/>`;
- g+=`<path d="M560,60 L560,420" stroke-width="1.4" stroke-dasharray="1 0"/><path d="M560,60 L560,420" stroke-width="1" stroke-dasharray="6 8" stroke="#fbfaf6"/>`;
- g+=`<circle cx="566" cy="216" r="120" stroke-width="1" stroke-dasharray="4 6"/>`;
- g+=`</g>`;
- [['10',300,280],['10',760,288],['215',572,410]].forEach(([n,x,y])=>{g+=`<g transform="translate(${x} ${y})"><path d="M-16,-14 H16 V4 Q16,16 0,20 Q-16,16 -16,4 Z" fill="#fbfaf6" stroke="#17140f" stroke-width="1.25"/><text y="7" text-anchor="middle" font-size="${n.length>2?13:17}" style="font-family:'League Gothic',Impact">${n}</text></g>`});
- g+=`<text x="566" y="84" text-anchor="middle" font-size="17" style="font-family:'Architects Daughter',cursive">the IE circuit (approx.)</text>`;
- g+=`<g transform="translate(930 74)" stroke="#17140f" fill="none"><circle r="26" stroke-width="1"/><path d="M0,-22 L7,8 L0,2 L-7,8 Z" fill="#17140f"/><text y="-32" text-anchor="middle" font-size="18" fill="#17140f" stroke="none" style="font-family:'League Gothic',Impact">N</text></g>`;
- Object.entries(PLACES).forEach(([k,p])=>{const ns=nums[k]||[];const lab=ns.map(n=>String(n).padStart(2,'0')).join(', ');const w=Math.max(34,14+lab.length*9);
-  g+=`<g class="pin3" data-at="${k}" tabindex="0" role="button" aria-label="${esc((p.lab?p.lab+', ':'')+p.sub)}, detail ${lab}"><line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${p.y-30}" stroke="#17140f" stroke-width="1"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#17140f"/><rect class="b" x="${p.x-w/2}" y="${p.y-58}" width="${w}" height="28" rx="14" fill="#fbfaf6" stroke="#17140f" stroke-width="1.5"/><circle class="b" cx="${p.x}" cy="${p.y-44}" r="0"/><text x="${p.x}" y="${p.y-36}" text-anchor="middle">${lab}</text>`+
-  (p.lab?`<text x="${p.left?p.x-14:p.x+12}" y="${p.y+(p.left?72:26)}" text-anchor="${p.left?'end':'start'}" style="font:400 26px/1 'League Gothic',Impact;letter-spacing:.04em;text-transform:uppercase">${p.lab}</text><text x="${p.left?p.x-14:p.x+12}" y="${p.y+(p.left?94:48)}" text-anchor="${p.left?'end':'start'}" style="font:400 17px/1 'Architects Daughter',cursive">${p.sub}</text>`:`<text x="${p.x}" y="${p.y+22}" text-anchor="middle" style="font:400 16px/1 'Architects Daughter',cursive">${p.sub}</text>`)+`</g>`});
- sv.innerHTML=g;
- $$('.pin3').forEach(pn=>{pn.querySelector('rect').classList.add('b');const at=pn.dataset.at,go=()=>{const m=MOM.find(x=>x.at===at);setF('all');const el=$('#dt'+m.n);el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$$('.dt').forEach(d=>d.classList.remove('flash'));MOM.filter(x=>x.at===at).forEach(x=>$('#dt'+x.n).classList.add('flash'));setTimeout(()=>$$('.dt.flash').forEach(d=>d.classList.remove('flash')),1800)};
-  pn.addEventListener('click',go);pn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})})}
+ {n:9,y:2026,f:'life',t:'The archive comes home',pl:'Right here, and on BUMP',ph:'ph5',x:'My catalog moves off Bandcamp to here, and BUMP, Phantom Power, goes on air on Dial.',act:['#channel','Tune to BUMP']}];
+const GEO={"land":"M881.0,1100.0L881.4,1099.4L882.2,1100.0L881.0,1100.0ZM364.7,1082.3L360.1,1073.3L357.5,1072.1L353.6,1065.6L353.1,1056.4L351.6,1052.3L341.8,1040.5L339.9,1031.1L334.2,1018.0L328.2,1017.8L328.6,1009.6L333.4,1007.4L335.8,1010.0L341.1,1008.8L346.4,1013.1L345.9,1015.8L348.1,1021.8L352.4,1024.2L354.4,1032.2L366.4,1045.9L371.2,1054.3L379.9,1064.2L386.9,1067.6L393.5,1076.2L420.5,1100.0L373.4,1099.7L370.3,1092.4L369.5,1086.8L364.7,1082.3ZM348.5,808.6L342.9,806.0L342.3,801.7L338.1,798.6L330.7,789.3L330.0,786.7L340.7,786.8L346.8,788.3L358.2,786.4L365.7,795.1L373.2,799.1L373.6,803.7L375.9,804.2L379.6,801.5L382.6,801.3L384.5,804.0L386.3,803.8L396.0,810.7L405.8,811.0L416.8,817.0L419.0,816.3L421.7,819.7L427.3,820.8L428.2,825.6L427.1,827.6L427.7,830.5L429.7,830.9L433.1,836.3L442.8,845.4L445.1,852.7L448.8,853.3L452.4,856.8L454.2,865.4L452.7,865.6L451.6,867.9L454.2,870.5L450.9,872.2L449.9,874.2L445.2,875.7L436.9,872.4L433.2,868.5L425.0,865.2L410.2,864.8L405.1,866.7L388.2,863.2L379.6,852.0L377.4,845.8L379.5,840.8L378.8,838.8L381.3,834.9L383.5,833.8L381.6,831.6L378.4,823.6L379.5,822.3L378.4,820.8L378.7,817.0L376.9,815.2L371.4,813.4L366.6,813.5L364.4,811.2L358.5,810.3L355.2,808.5L348.5,808.6ZM152.8,791.8L150.0,792.6L148.0,789.3L147.5,786.1L145.9,784.6L146.3,783.0L150.5,783.3L153.3,780.4L154.6,787.1L152.8,788.3L152.8,791.8ZM482.4,661.0L476.6,663.2L478.5,667.6L473.5,666.7L472.0,662.5L472.9,660.3L479.1,657.9L477.1,650.3L475.1,651.9L476.2,656.9L469.0,660.5L468.1,655.2L469.4,651.5L474.6,646.0L476.6,646.2L486.4,642.3L487.5,647.0L479.2,649.6L482.4,661.0ZM876.3,1013.1L871.3,1007.0L861.3,970.7L844.8,942.0L783.9,857.4L747.7,829.8L723.6,804.0L690.1,782.6L673.0,760.3L653.0,744.2L630.0,728.6L609.3,721.0L589.2,707.0L542.8,659.5L517.1,645.6L508.3,643.4L503.4,646.2L497.9,643.0L494.4,643.1L500.5,648.8L503.0,654.3L503.6,658.8L500.4,659.1L496.4,655.4L496.3,651.7L493.4,653.9L488.5,639.5L476.7,643.2L474.8,642.3L468.6,648.2L465.6,646.7L466.8,649.9L465.0,655.6L467.5,667.4L463.2,666.9L463.5,669.2L465.9,671.1L463.1,671.0L459.6,673.4L455.6,670.1L433.2,661.9L430.2,657.2L420.7,654.9L414.0,657.2L412.5,655.0L409.5,654.2L408.2,647.8L403.1,638.1L405.5,633.0L410.7,629.4L410.9,626.0L416.3,622.2L417.9,616.2L418.1,607.0L415.7,603.0L396.0,550.3L380.3,525.5L367.2,513.9L354.8,505.6L349.3,506.1L343.8,504.4L338.8,506.7L335.5,505.5L330.2,505.6L327.8,507.2L304.0,505.5L300.3,505.9L298.4,509.8L293.0,509.1L287.4,510.3L277.5,508.7L270.1,509.1L266.9,512.1L253.7,515.2L251.3,521.4L247.6,522.6L245.8,525.3L236.4,514.6L226.9,508.2L201.2,504.7L194.8,502.1L192.0,503.4L184.9,501.1L175.1,495.2L166.9,492.2L162.5,491.9L149.9,483.2L140.6,482.2L128.6,474.8L116.2,471.9L116.2,473.1L124.1,475.5L121.7,477.8L112.5,474.7L85.5,454.1L81.1,453.0L81.0,450.2L79.5,448.8L78.7,448.8L78.3,451.0L75.8,452.2L58.0,416.4L56.6,411.7L58.5,408.3L56.4,407.5L54.2,397.5L49.3,390.6L45.6,387.7L39.6,388.8L25.5,379.8L20.9,373.0L12.1,365.2L3.5,365.8L0.0,360.3L0.0,0.0L1741.0,0.0L1741.0,1100.0L885.6,1100.0L887.1,1098.0L889.7,1082.5L880.9,1028.3L876.3,1013.1ZM0.0,523.1L0.0,521.2L3.2,521.8L14.8,516.2L17.9,517.2L9.2,519.9L4.1,523.9L0.0,523.1Z","urban":"M544.2,163.5L550.0,167.7L547.0,176.8L548.1,183.5L554.6,201.0L554.6,212.1L562.6,225.5L573.0,234.3L571.3,239.6L568.2,242.3L546.6,249.6L539.9,248.9L531.5,245.4L526.9,239.9L516.4,236.4L499.3,223.3L499.1,216.4L505.8,207.2L508.4,201.0L500.9,201.6L493.1,211.6L485.5,212.1L484.8,201.6L490.1,178.8L489.0,175.1L487.4,175.5L485.5,178.8L479.2,173.9L476.3,173.2L482.3,164.3L493.8,161.2L526.1,162.3L526.9,156.6L540.7,156.6L544.2,163.5ZM334.2,260.0L328.9,267.7L329.0,273.4L331.8,284.5L329.0,289.8L345.5,279.9L351.9,278.7L356.4,279.4L365.7,284.3L380.5,286.9L384.2,289.9L386.2,294.5L388.8,295.4L397.5,295.5L409.9,292.6L416.4,295.4L416.2,302.8L412.7,309.0L402.6,317.7L398.0,317.7L398.0,323.2L383.6,322.2L379.6,323.2L373.7,330.5L369.2,339.2L362.9,345.4L351.9,345.4L349.7,344.2L347.3,339.9L338.1,339.9L330.2,323.4L326.1,310.1L320.7,303.7L316.0,294.7L315.1,278.8L316.3,271.8L318.2,268.2L324.3,262.1L324.3,256.5L328.9,256.5L335.0,245.8L340.6,241.7L347.3,245.4L345.8,254.1L334.2,260.0ZM881.5,251.0L877.0,258.8L876.9,262.1L884.3,269.5L886.3,275.9L881.5,284.3L881.5,295.4L877.5,296.6L867.3,294.8L863.1,295.4L863.8,304.3L869.5,307.2L876.6,308.3L881.5,312.1L878.8,318.8L873.1,321.2L865.9,320.5L858.5,317.7L853.8,306.6L844.7,301.0L840.0,289.9L830.8,284.3L831.7,280.3L840.0,273.2L839.6,264.2L840.0,262.1L844.6,262.1L844.6,251.0L849.2,251.0L855.8,241.4L862.2,238.8L872.3,239.9L881.5,251.0ZM116.3,395.0L121.7,400.9L128.2,401.4L130.8,396.2L132.3,389.2L135.5,384.3L149.5,391.3L153.9,389.9L153.9,384.3L176.9,384.3L176.8,395.3L167.7,417.7L136.2,416.9L125.7,419.2L115.7,430.0L113.1,431.2L108.1,444.9L98.3,455.5L92.7,459.6L85.5,454.1L81.1,453.0L81.0,450.2L79.5,448.8L75.8,452.2L58.0,416.4L56.6,411.7L58.5,408.3L56.4,407.5L54.2,397.5L45.6,387.7L39.6,388.8L35.0,385.6L30.0,362.2L43.6,356.9L48.0,356.5L71.0,367.6L107.8,373.2L110.9,378.6L116.3,395.0ZM1061.1,412.1L1051.9,412.1L1047.3,406.6L1033.2,412.9L1028.9,412.1L1028.9,401.0L1024.2,401.0L1024.2,395.4L1020.8,391.3L1019.6,384.3L1026.4,379.9L1056.5,378.7L1059.5,384.8L1061.0,392.8L1061.1,412.1ZM969.8,515.8L959.8,512.1L962.5,500.4L970.0,493.1L979.3,491.2L987.4,495.4L984.6,508.1L978.4,514.7L969.8,515.8ZM1195.3,592.7L1208.8,592.1L1217.7,595.4L1222.3,606.5L1226.9,606.5L1231.5,617.6L1240.7,617.6L1242.3,623.3L1242.7,635.7L1245.3,639.8L1254.5,634.2L1271.5,631.7L1342.0,656.5L1340.4,685.6L1337.4,695.4L1329.2,694.2L1324.8,688.3L1319.0,673.2L1314.2,677.1L1296.0,678.7L1293.8,683.4L1282.1,689.8L1276.0,689.1L1272.0,686.7L1259.1,673.2L1249.3,671.8L1232.2,673.9L1226.9,673.2L1222.3,662.1L1213.1,662.0L1198.5,635.4L1194.8,630.8L1187.5,627.8L1185.5,623.2L1157.8,617.9L1148.6,612.0L1148.1,607.4L1149.4,604.6L1158.4,592.6L1162.8,591.1L1180.8,589.8L1180.8,584.2L1186.9,585.5L1190.0,589.8L1195.3,592.7ZM909.1,623.2L901.9,628.1L897.5,627.3L890.7,617.6L886.1,617.6L889.4,608.5L897.3,604.8L905.3,608.9L909.1,623.2ZM1001.2,667.6L987.4,656.5L984.6,651.0L985.4,645.3L996.6,628.7L1001.2,617.6L1010.7,613.2L1010.5,612.0L1015.1,614.1L1019.7,628.7L1028.9,639.8L1033.0,642.2L1033.5,651.0L1007.2,661.0L1001.2,667.6ZM856.9,688.0L851.0,685.3L846.5,677.9L844.7,667.6L852.8,667.5L858.9,669.9L862.5,675.3L863.1,684.3L856.9,688.0ZM973.0,673.6L982.8,673.1L981.2,682.3L976.0,687.1L959.8,689.8L956.5,682.7L955.2,673.1L960.7,669.4L973.0,673.6ZM931.0,780.7L922.9,778.7L921.4,776.9L918.3,767.6L914.3,765.2L913.7,756.5L899.9,739.8L900.7,730.9L907.7,722.5L909.1,717.6L911.7,717.2L913.8,723.1L919.6,727.2L936.8,734.3L939.8,739.0L946.0,756.5L952.6,762.3L955.2,766.4L955.2,773.2L939.5,779.8L931.0,780.7ZM1333.9,989.9L1327.7,987.5L1324.2,982.1L1323.6,973.1L1329.7,969.3L1335.7,972.0L1340.1,979.4L1342.0,989.8L1333.9,989.9ZM881.5,884.2L890.7,884.2L890.7,889.8L895.3,889.8L895.3,895.3L899.9,895.3L899.9,900.9L904.6,900.9L927.5,928.6L934.5,929.7L947.8,923.8L955.2,923.1L957.6,927.7L963.6,930.5L969.5,937.9L976.0,940.8L980.0,944.8L982.8,945.4L977.1,965.9L976.0,976.9L978.3,992.2L977.8,998.9L978.2,1000.9L982.8,1000.9L987.4,1017.5L991.6,1025.4L992.0,1028.6L988.7,1045.8L981.1,1056.1L950.6,1078.6L952.5,1088.8L957.0,1095.9L961.6,1100.0L885.6,1100.0L887.1,1098.0L889.7,1082.5L880.9,1028.3L876.3,1013.1L871.3,1007.0L861.3,970.7L844.8,942.0L817.4,903.9L848.1,900.0L863.1,889.8L870.7,881.9L876.9,877.9L881.5,878.7L881.5,884.2ZM918.4,962.0L913.7,962.0L906.0,969.0L899.9,978.7L901.9,980.1L909.1,995.3L899.9,1000.9L898.4,1010.4L899.9,1018.6L904.6,1028.6L906.9,1042.1L909.1,1045.3L917.6,1046.0L923.0,1042.4L927.5,1034.2L936.7,1034.2L936.8,1028.6L946.0,1028.6L946.6,1024.3L941.4,1012.0L950.6,1006.4L952.7,993.4L949.9,981.9L941.4,967.6L938.6,965.2L927.5,962.0L927.5,956.5L925.0,955.7L918.4,962.0ZM975.5,1100.0L978.2,1089.7L982.8,1089.7L987.4,1078.6L992.5,1077.3L1010.4,1078.6L1015.0,1073.1L1024.3,1073.1L1028.9,1084.2L1037.1,1086.3L1042.3,1100.0L975.5,1100.0ZM881.4,1099.4L882.2,1100.0L881.0,1100.0L881.4,1099.4ZM487.5,647.0L479.2,649.6L482.4,661.0L476.6,663.2L478.5,667.6L473.5,666.7L472.0,662.5L472.9,660.3L479.1,657.9L477.1,650.3L475.1,651.9L476.2,656.9L469.0,660.5L468.1,655.2L469.4,651.5L474.6,646.0L486.4,642.3L487.5,647.0ZM383.9,362.3L416.3,360.2L421.3,360.9L427.4,364.8L434.8,384.3L442.2,382.0L451.9,375.1L457.8,373.2L460.6,377.9L464.8,378.5L466.1,377.5L467.1,373.2L485.5,389.9L485.5,395.4L494.7,395.4L497.8,399.6L508.5,406.5L515.4,405.7L529.4,400.7L536.1,400.9L535.9,416.9L548.4,426.8L562.2,423.6L595.9,439.7L610.1,441.3L652.8,437.1L688.1,450.9L694.0,449.5L711.1,439.8L748.0,439.8L770.5,432.9L780.2,434.3L800.9,443.0L804.1,442.9L807.8,439.8L812.4,428.7L918.3,423.2L915.5,433.9L915.5,441.8L918.0,448.7L922.9,456.5L948.0,456.2L958.1,453.1L964.4,445.4L968.1,449.4L969.0,456.6L959.8,473.2L955.2,473.2L950.6,489.9L946.0,489.9L946.0,495.4L941.4,495.4L941.4,501.0L927.6,501.0L925.3,505.5L914.6,506.9L895.3,501.0L888.4,500.7L881.6,503.7L876.0,509.5L872.3,517.6L878.1,523.4L899.9,523.1L904.6,534.3L909.1,534.3L909.1,539.8L914.1,541.6L924.0,542.2L927.6,545.4L911.3,571.6L909.1,584.3L898.6,583.2L890.7,578.7L881.5,578.7L874.9,569.6L870.5,569.3L863.1,573.2L861.1,578.0L858.5,578.7L853.6,577.0L847.7,568.7L840.0,567.6L829.7,569.7L821.6,573.2L812.5,573.2L807.8,584.3L786.2,588.6L778.9,597.7L767.5,607.8L766.4,612.0L760.2,611.4L747.9,601.0L743.3,601.0L743.3,595.4L720.3,584.3L721.4,580.1L734.1,567.6L734.1,556.5L743.3,556.5L747.9,550.9L750.7,536.9L752.6,534.3L758.8,534.2L775.6,545.3L772.7,529.5L761.3,523.7L734.1,517.6L730.4,519.9L730.7,534.4L729.5,539.8L720.3,534.3L718.0,538.9L715.7,539.8L686.9,538.3L678.9,534.3L675.6,530.1L667.2,523.3L665.1,523.2L663.1,528.0L658.1,529.8L654.1,533.8L651.3,534.3L651.4,542.1L654.9,547.6L665.1,556.5L665.1,562.1L674.3,562.1L688.1,573.2L697.3,573.2L703.1,582.9L706.5,584.3L705.2,589.8L692.7,595.4L692.7,601.0L683.5,606.5L682.5,613.3L688.1,628.7L685.9,629.9L683.5,634.3L683.8,651.0L686.6,657.3L692.7,662.0L701.9,662.0L704.1,663.3L706.5,667.6L734.1,673.1L738.7,684.3L743.4,684.3L743.4,689.8L748.4,691.6L758.2,692.2L761.8,695.4L760.3,706.7L753.1,712.1L738.7,717.6L738.7,734.3L730.7,743.8L725.7,754.8L726.0,760.8L729.6,767.6L738.7,773.1L753.8,808.3L752.5,833.5L747.7,829.8L723.6,804.0L690.1,782.6L678.4,767.4L685.2,759.6L687.3,751.0L686.2,744.0L677.8,723.6L678.1,701.0L674.3,695.4L671.8,694.9L669.7,701.0L660.5,701.0L636.4,732.9L630.0,728.6L609.3,721.0L589.2,707.0L542.8,659.5L517.1,645.6L508.3,643.4L503.4,646.2L497.9,643.0L494.4,643.1L500.5,648.8L503.0,654.3L503.6,658.8L500.4,659.1L496.4,655.4L496.3,651.7L493.4,653.9L488.5,639.5L476.7,643.2L474.8,642.3L468.6,648.2L465.6,646.7L466.8,649.9L464.8,653.5L451.9,656.0L438.5,652.3L424.1,645.4L413.5,631.6L416.9,624.8L415.6,622.6L417.9,616.2L418.1,607.0L415.7,603.0L396.0,550.3L380.3,525.5L367.2,513.9L354.8,505.6L351.2,505.9L345.1,488.9L349.6,480.1L357.1,479.0L363.8,482.0L369.7,482.3L374.9,473.1L375.6,464.2L371.7,460.6L361.1,456.6L361.1,451.0L347.3,451.0L338.1,445.4L332.3,446.4L321.5,453.8L315.1,456.6L308.9,456.6L296.7,451.0L286.9,455.3L234.1,456.3L223.0,451.0L217.2,442.2L213.8,439.9L208.3,438.9L190.7,439.9L186.9,437.5L181.0,430.8L176.9,428.7L178.8,422.6L182.6,418.9L188.2,417.3L195.3,417.6L195.3,406.6L199.9,400.9L197.6,379.6L199.9,373.2L204.9,372.4L218.7,374.6L223.0,373.2L223.0,367.6L227.4,368.5L233.2,372.4L236.8,373.2L250.6,367.6L255.1,368.2L260.8,372.2L264.4,373.2L273.8,368.2L278.2,367.6L310.1,378.6L319.1,378.1L321.0,377.3L328.9,367.6L356.5,362.1L362.7,354.3L364.9,353.3L371.7,355.1L383.9,362.3ZM246.0,417.6L265.2,426.0L269.0,428.7L274.9,437.8L278.2,439.8L292.0,439.8L291.8,427.0L294.2,417.4L301.3,401.0L293.6,397.4L285.5,397.4L269.0,401.0L265.5,400.2L259.7,395.4L255.2,395.5L255.2,401.0L248.6,406.8L246.2,410.9L246.0,417.6Z","lake":"M1573.2,884.5L1576.0,905.7L1572.3,916.2L1558.9,930.5L1553.0,945.5L1546.3,953.3L1533.3,960.5L1530.0,969.8L1521.7,968.7L1506.3,960.5L1497.7,945.2L1482.4,933.1L1478.5,926.8L1469.6,905.4L1466.0,886.0L1461.0,878.8L1396.5,819.2L1384.6,791.7L1382.4,781.4L1384.1,773.9L1400.4,763.4L1422.6,761.8L1431.5,764.6L1438.6,769.3L1473.0,809.3L1482.4,816.2L1496.3,837.1L1509.8,845.4L1547.2,852.3L1562.8,865.7L1573.2,884.5Z","county":"M1367.7,1100.0L1366.8,987.6L1376.3,987.2L1375.1,811.4L1741.0,808.5M881.0,1100.0L882.2,1100.0M885.6,1100.0L889.7,1082.5L880.9,1028.3L876.3,1013.1L871.3,1007.0L861.3,970.7L844.8,942.0L783.9,857.4L747.7,829.8L755.1,798.0L771.7,797.2L783.6,789.2L783.6,772.5L843.4,772.7L841.0,779.1L894.6,801.2L894.8,809.2L1375.1,811.4L1376.3,987.2L1366.8,987.6L1367.7,1100.0M184.9,501.1L128.6,474.8L116.2,471.9L124.1,475.5L121.7,477.8L112.5,474.7L81.1,453.0L79.5,448.8L75.8,452.2L58.0,416.4L58.5,408.3L49.3,390.6L45.6,387.7L39.6,388.8L25.5,379.8L12.1,365.2L3.5,365.8L0.0,360.3M0.0,75.6L6.1,75.7L6.3,85.4L50.5,85.5L49.8,96.2L63.7,96.7L63.6,117.8L175.2,118.8L175.1,130.1L215.0,130.8L317.7,384.2L317.5,404.6L302.8,404.9L302.5,440.8L253.4,440.7L190.1,488.0L184.9,501.1M531.7,653.2L517.1,645.6L508.3,643.4L503.4,646.2L494.4,643.1L503.0,654.3L503.6,658.8L500.4,659.1L496.3,651.7L493.4,653.9L488.5,639.5L474.8,642.3L468.6,648.2L465.6,646.7L467.5,667.4L463.2,666.9L465.9,671.1L459.6,673.4L433.2,661.9L430.2,657.2L420.7,654.9L414.0,657.2L409.5,654.2L403.1,638.1L416.3,622.2L418.1,607.0L396.0,550.3L380.3,525.5L354.8,505.6L304.0,505.5L300.3,505.9L298.4,509.8L270.1,509.1L253.7,515.2L251.3,521.4L245.8,525.3L226.9,508.2L184.9,501.1L190.1,488.0L253.4,440.7L302.5,440.8L302.8,404.9L317.5,404.6L317.7,384.2L209.5,116.0L716.9,113.6L717.4,245.5L719.7,246.0L726.5,381.3L691.0,514.5L675.4,514.0L675.9,522.9L668.8,523.4L661.9,536.9L669.4,552.3L590.1,552.0L590.0,573.7L575.6,588.3L568.4,588.4L555.8,601.9L554.1,615.2L545.3,623.4L539.3,636.6L542.2,645.6L531.7,653.2M373.8,1100.0L369.5,1086.8L353.6,1065.6L351.6,1052.3L341.8,1040.5L334.2,1018.0L328.2,1017.8L328.6,1009.6L341.1,1008.8L346.4,1013.1L348.1,1021.8L352.4,1024.2L354.4,1032.2L371.2,1054.3L420.5,1100.0M366.6,813.5L342.9,806.0L342.3,801.7L330.0,786.7L358.2,786.4L373.2,799.1L373.6,803.7L382.6,801.3L396.0,810.7L405.8,811.0L427.3,820.8L427.7,830.5L442.8,845.4L445.1,852.7L452.4,856.8L454.2,865.4L451.6,867.9L454.2,870.5L445.2,875.7L425.0,865.2L405.1,866.7L388.2,863.2L377.4,845.8L378.8,838.8L383.5,833.8L378.4,823.6L378.7,817.0L366.6,813.5M483.0,643.4L486.4,642.3L487.5,647.0L479.2,649.6L482.4,661.0L476.6,663.2L478.5,667.6L473.5,666.7L472.9,660.3L479.1,657.9L477.1,650.3L475.1,651.9L476.2,656.9L469.0,660.5L469.4,651.5L474.6,646.0L483.0,643.4M747.7,829.8L723.6,804.0L690.1,782.6L673.0,760.3L630.0,728.6L609.3,721.0L589.2,707.0L542.8,659.5L531.7,653.2L542.2,645.6L539.3,636.6L545.3,623.4L554.1,615.2L555.8,601.9L568.4,588.4L575.6,588.3L590.0,573.7L590.1,552.0L669.4,552.3L715.8,589.9L753.9,641.2L772.6,646.6L772.8,669.3L798.8,673.5L823.2,695.4L783.4,758.0L783.6,789.2L771.7,797.2L755.1,798.0L747.7,829.8M1741.0,483.9L1693.0,484.4L1693.2,506.0L1023.9,507.7L1024.1,522.5L963.6,523.0L900.8,522.8L900.7,515.7L838.7,515.4L838.4,508.6L762.8,508.6L763.0,530.7L741.3,539.1L741.5,562.3L722.7,562.8L722.8,581.0L715.8,589.9L669.4,552.3L661.9,536.9L668.8,523.4L675.9,522.9L675.4,514.0L691.0,514.5L726.5,381.3L719.7,246.0L717.4,245.5L716.9,113.6L731.5,113.5L731.6,0.0M1741.0,808.5L1355.5,811.9L894.8,809.2L894.6,801.2L841.0,779.1L843.4,772.7L783.6,772.5L783.4,758.0L823.2,695.4L798.8,673.5L772.8,669.3L772.6,646.6L753.9,641.2L715.8,589.9L722.8,581.0L722.7,562.8L741.5,562.3L741.3,539.1L763.0,530.7L762.8,508.6L838.4,508.6L838.7,515.4L900.7,515.7L900.8,522.8L963.6,523.0L1024.1,522.5L1023.9,507.7L1693.2,506.0L1693.0,484.4L1741.0,483.9M731.6,0.0L731.5,113.5L209.5,116.0L215.0,130.8L175.1,130.1L175.2,118.8L63.6,117.8L63.7,96.7L49.8,96.2L50.5,85.5L6.3,85.4L6.1,75.7L0.0,75.6","major":"M1741.0,118.8L1662.3,127.6L1646.5,131.9L1601.8,154.5L1580.2,160.6L1518.3,167.5L1496.0,166.6L1457.9,156.2L1442.0,160.6L1406.8,164.9L1396.7,168.4L1377.3,160.6L1329.7,161.4L1303.1,159.7L1283.0,155.3L1257.8,138.0L1159.9,114.5L1127.5,110.2L1092.9,102.4L1019.5,93.7L991.4,81.5M690.5,703.2L717.9,729.3L718.6,735.4L716.4,755.3L723.6,781.4L733.0,798.8L748.1,816.1L785.5,847.4L804.2,866.5L823.7,892.5L852.5,936.8M852.5,936.8L884.9,1010.6L893.5,1049.7L903.6,1065.3L920.0,1100.0M512.7,1.7L516.3,16.4L510.5,78.1L509.8,182.3L517.0,190.1L517.0,223.1L524.9,229.1L524.9,242.2L535.0,264.7L533.6,269.1L526.4,278.6L522.1,281.2L508.4,277.8L496.2,278.6L484.6,272.6L477.4,272.6L455.1,289.1L440.7,293.4L431.4,302.1L422.7,306.4L399.0,310.8L396.1,313.4L388.2,326.4L373.1,340.3L369.5,358.5M183.7,13.8L189.5,26.8L195.3,64.2L199.6,78.1L208.2,84.1L223.3,105.0L214.0,117.1L214.0,119.7L217.6,124.1L232.7,128.4L248.5,140.6L251.4,171.0L267.2,193.5L269.4,200.5L283.8,212.7L288.1,232.6L298.9,241.3L320.5,270.0L326.3,282.1L327.7,299.5L329.9,303.0L334.9,303.8L339.2,311.6L353.6,349.8L369.5,358.5M79.4,382.0L99.5,392.4L116.1,406.3L129.7,414.1L166.5,415.8L199.6,431.5L224.0,436.7L249.2,452.3L281.6,455.8L293.2,448.8L306.8,448.8L325.5,440.1L350.7,437.5L359.4,437.5L379.5,444.5L386.7,445.4M369.5,358.5L380.3,369.8L401.1,399.3L411.2,408.9L424.9,448.0M424.9,448.0L386.7,445.4M424.9,448.0L462.3,448.8L476.7,447.1L486.8,451.4L505.5,454.9L523.6,449.4M424.9,448.0L440.0,463.6L442.9,469.7L462.3,484.4L487.5,498.3L489.0,507.9L502.6,512.2L514.1,520.9L531.4,544.3L541.5,553.9M991.4,81.5L966.9,85.0L962.6,91.1L956.9,116.3L923.7,151.9L912.9,169.2L907.9,193.5L902.1,207.4L882.0,237.8L865.4,257.8L861.8,271.7L839.5,311.6L824.4,335.1L812.2,346.4L797.1,351.6L794.9,355.9L796.3,367.2L802.1,370.7L806.4,379.4L809.3,388.9L808.6,395.9L829.1,415.0M661.7,492.0L720.7,481.8L731.5,482.7L749.5,489.6L781.9,491.4L838.1,489.6L872.6,493.1M846.3,530.0L866.2,503.5L872.6,493.1M541.5,553.9L548.7,566.0L562.4,578.2L591.2,596.4M761.1,586.0L781.9,579.9L802.1,571.3L838.1,546.1L838.1,543.5L846.3,530.0M591.2,596.4L640.1,602.5L646.6,599.9L652.4,603.4L659.6,599.9L674.0,597.3L683.3,590.4L697.0,593.0L703.9,590.9M386.7,445.4L385.3,457.5L381.7,469.7L386.0,484.4L402.6,514.0L428.5,544.3L428.5,576.5L442.2,592.1L466.6,599.0L478.2,612.1L498.3,613.8L503.4,617.3L524.2,622.5L535.0,626.8L542.2,632.9M591.2,596.4L609.9,610.3L624.3,628.6L630.8,631.2L640.1,646.8L647.3,652.9L671.1,670.2L690.5,703.2M564.5,638.1L589.0,662.4L604.1,674.6L617.1,681.5L632.9,682.4L690.5,703.2M919.4,748.4L924.5,682.4L917.3,644.2L898.5,626.0L878.4,567.8L871.2,553.0M761.1,586.0L760.3,597.3L776.9,606.9L784.1,616.4L787.7,626.8L794.2,635.5L794.2,644.2L805.0,643.3L812.2,650.3L840.2,662.4L856.8,676.3L895.0,730.2L918.7,751.0M872.6,493.1L912.2,491.4L933.8,507.9L966.2,520.9L975.6,536.5L994.3,552.2M994.3,552.2L1005.1,560.0L1044.7,560.8L1069.9,557.4L1077.1,563.4L1122.4,560.8L1185.8,572.1L1193.0,575.6L1203.0,586.0L1248.4,619.9L1275.8,637.2L1315.3,654.6L1329.7,666.8M1329.7,666.8L1367.2,677.2L1378.7,674.6L1424.0,686.7L1483.8,694.6L1534.2,694.6L1585.3,686.7L1646.5,672.8L1684.6,673.7L1732.1,686.7L1741.0,690.0M938.1,784.0L939.6,796.1L923.0,834.4L929.5,849.1L930.2,866.5L933.8,875.2L934.5,885.6L930.2,893.4L941.7,922.1L956.9,950.7L955.4,955.9L959.7,964.6M491.8,632.0L501.2,609.5L504.1,572.1L514.1,520.9M226.9,382.3L226.9,380.2L297.5,380.2L355.1,384.6L388.9,380.2L388.8,381.2M386.0,376.8L426.3,384.6L463.8,404.5L504.1,421.0L521.3,445.4M828.7,415.0L798.5,445.4L771.9,487.0L761.8,523.5L761.8,580.8M575.0,505.2L605.6,519.2L636.5,519.2L674.0,511.3L714.3,511.3L764.5,513.8M918.7,751.0L924.5,758.8L938.1,784.0M959.7,964.6L966.2,977.6L966.2,988.9L960.5,1034.1L946.1,1069.7L946.8,1095.7L945.4,1100.0M542.2,632.9L544.4,638.1L564.5,638.1M872.2,553.1L934.5,555.6L999.3,555.6M399.0,511.3L487.0,502.6M487.0,502.6L521.3,499.2L561.7,499.2L575.0,505.2M764.5,513.8L785.5,514.8L812.2,523.5L846.0,529.6L871.2,553.0L872.2,553.1M523.6,449.4L528.5,448.0L535.0,448.0L561.7,450.6L572.5,454.9L594.8,456.6L600.5,460.1M600.5,460.1L625.0,466.2L650.2,466.2L653.8,480.1L660.3,492.2L661.7,492.0M829.1,415.0L846.7,431.5L856.8,441.9L870.5,461.9L872.6,493.1M468.1,503.5L463.8,531.3L463.8,609.5L468.1,640.7L468.6,640.5M468.6,640.5L491.8,632.0M388.8,381.2L386.0,441.9M219.7,437.5L226.9,408.9L226.9,382.3M703.9,590.9L705.6,590.4L717.1,591.2L738.0,585.2L761.1,586.0","minor":"M852.5,936.8L860.4,933.3L891.4,927.3L920.9,957.7L934.5,957.7L955.4,965.5L959.7,964.6M600.5,460.1L591.2,489.6L583.3,500.1L571.0,507.9L557.3,520.9L541.5,553.9M542.2,632.9L543.7,626.8L547.3,622.5L546.5,611.2L537.2,573.0L541.5,553.9M1470.7,960.8L1475.2,969.8L1496.0,975.0L1514.7,985.4L1529.1,1005.4L1570.9,1008.0L1585.3,1035.8L1599.0,1035.8L1596.1,1046.2L1587.4,1051.4L1587.8,1100.0M663.2,494.8L686.9,514.8L738.0,585.2M656.7,514.8L639.4,531.3L622.8,560.0L619.2,597.3M564.9,638.3L635.2,639.8M78.6,380.2L90.2,421.9L101.0,438.4L123.3,459.2L155.7,480.1L191.7,494.0L228.4,500.1L273.0,501.8L332.7,495.7L364.4,499.2L374.5,506.1L387.5,523.5L429.2,559.1M1333.3,666.8L1370.8,727.6L1371.5,793.5L1390.9,822.2L1393.1,829.1L1396.0,834.7M1396.0,834.7L1412.5,866.5L1444.9,916.8L1449.2,930.7L1460.8,940.3L1470.7,960.8M251.1,145.2L261.7,137.7L277.2,142.2L285.2,142.2L299.5,137.7L305.0,134.0L328.6,133.2L329.2,136.9L378.2,137.7L509.6,136.2M1387.1,456.9L1445.3,456.9L1453.4,463.6L1504.2,463.6L1540.8,470.3L1582.3,480.1L1589.7,487.5L1597.2,487.5L1604.6,468.1L1607.1,466.6L1626.9,469.6L1653.6,478.6L1675.9,483.0L1733.5,501.7L1741.0,495.9M1054.9,654.2L1071.6,657.2L1077.8,664.7L1090.2,670.7L1095.8,676.7L1107.0,672.2L1123.7,684.1L1131.8,690.9L1134.2,696.1L1159.6,730.5L1163.4,738.7L1173.3,744.7L1185.1,744.7L1192.5,740.2L1200.5,740.9L1209.8,736.5L1233.4,731.2L1239.0,714.0L1242.1,712.5L1244.5,703.6L1244.5,693.1L1240.2,688.6L1247.6,663.9M395.5,501.7L400.5,499.5L410.4,491.3M521.3,629.6L523.2,615.4L521.3,612.4L521.3,569.8L530.6,554.8L538.1,536.9L545.5,526.4L548.0,516.7L553.6,508.5L554.2,495.0L550.5,489.8L550.5,450.9M585.8,700.6L585.2,643.0L583.9,638.5L583.3,607.9L581.4,602.7L581.4,584.7L587.6,573.5L593.8,566.0L593.8,554.8M680.0,730.5L681.8,714.0L679.4,702.1M1322.6,666.9L1312.7,667.7L1309.0,671.4L1294.7,671.4L1287.9,667.7L1275.5,663.9L1245.2,663.9L1237.1,652.0L1226.6,643.8L1222.2,637.0L1195.6,624.3L1184.4,624.3L1183.2,616.9L1183.2,601.9L1178.2,595.2L1151.0,575.7L1147.9,575.7L1131.8,567.5L1128.0,563.8M521.3,630.3L521.3,629.6M1164.6,508.5L1173.9,496.5L1186.9,485.3L1210.5,470.3L1226.6,465.1L1234.0,464.4L1250.1,457.6L1387.1,456.9M1159.6,567.5L1163.4,548.8L1171.4,520.4L1164.6,508.5M916.7,647.5L924.8,653.5L952.0,653.5L956.4,655.7L970.6,653.5L987.4,652.7L991.7,651.2L1045.0,651.2L1054.9,654.2M836.1,922.6L838.6,919.6L864.7,912.9L874.0,903.2L885.7,899.4M716.5,793.3L701.0,791.8L696.7,785.0L670.7,754.4L655.8,746.2L646.5,736.5L634.1,726.7L629.2,719.3L609.9,714.0M442.6,628.8L456.3,630.3L484.8,628.8L487.2,630.3L521.3,630.3L531.2,639.3L536.2,648.2M148.9,344.0L159.4,338.8L181.7,332.8L184.2,329.1L209.6,325.3L214.6,326.8L228.2,326.1L233.8,324.6L244.9,324.6L256.1,319.3L272.2,322.3L278.4,320.1L287.1,323.8L298.8,321.6L308.8,314.1L321.2,310.4L329.8,303.6M583.9,264.8L606.8,264.8L612.4,271.5L656.4,272.2L660.8,275.2L689.3,276.0L736.4,310.4L753.1,320.8L758.1,332.8L769.2,338.8L776.7,348.5L780.4,360.5L786.6,365.7L798.3,369.4M469.9,489.0L473.6,479.3M959.5,959.2L966.9,958.5L973.1,970.4L984.3,975.7L989.2,975.7L999.8,982.4L1010.9,977.9L1029.5,983.9L1035.1,981.6L1035.7,988.4L1048.1,992.9L1050.0,1004.1L1056.8,999.6L1064.8,1001.8L1069.8,1000.3L1080.9,982.4L1095.2,992.1L1109.4,992.1L1113.8,983.9L1121.2,974.2L1131.8,969.7L1134.2,975.7L1137.3,971.2L1141.7,976.4L1143.5,984.6L1164.6,986.9L1164.0,976.4L1182.6,991.4L1188.8,986.1L1219.1,974.9L1229.7,965.2L1229.7,960.7L1254.5,956.2L1284.8,959.2L1287.9,955.5L1298.5,953.2L1310.2,945.8L1317.1,945.0L1348.0,950.3L1366.6,955.5L1385.8,962.2L1469.5,962.2M828.7,324.6L829.3,311.1L829.3,253.6L791.5,119.7L781.6,76.4L781.0,65.2L776.7,54.0L764.0,0.0M609.9,714.0L615.5,702.8M609.9,714.0L601.9,711.8L580.2,696.8L566.6,684.1L554.8,669.2L546.1,660.2L544.3,656.5L536.8,652.0L536.2,648.2M530.0,637.0L540.5,637.8M416.6,559.3L416.6,587.7L420.9,604.1L420.9,614.6L436.4,623.6L442.6,628.8M525.0,234.1L526.9,234.9L561.0,234.9L562.2,248.3L574.6,259.5L577.1,263.3L583.9,264.8M615.5,702.8L627.9,687.9M494.7,636.3L495.9,641.5M481.7,646.0L481.0,638.5L487.2,632.6L489.1,622.8M467.4,506.2L469.3,501.7L482.9,490.5L496.5,475.6L520.1,462.1M67.7,392.6L73.3,390.4L93.7,385.9L126.6,361.9L132.1,356.0L145.2,348.5L148.9,344.0M473.6,479.3L477.9,469.6L486.0,462.9L487.2,442.7L490.3,432.2L490.3,421.0M563.5,637.8L577.1,637.8L592.0,642.3L611.8,642.3L624.8,635.5L650.8,636.3M460.0,650.5L474.2,649.0M627.9,687.9L648.4,663.2L650.8,645.3L649.6,604.9L652.1,602.7M623.0,681.1L632.3,693.8L636.6,696.8M397.4,532.4L404.8,534.6L411.6,530.9L419.1,530.9M470.5,561.5L489.1,560.8L502.1,566.8M463.7,560.8L470.5,561.5M502.1,566.8L507.1,569.8L518.8,568.3L537.4,568.3M424.0,560.0L433.9,557.8L441.4,562.3L453.2,562.3M453.2,562.3L463.7,560.8M660.8,672.2L676.9,650.5L680.6,635.5L684.9,633.3M682.5,690.9L684.3,682.6L696.1,666.2M636.6,696.8L641.6,708.1L673.2,724.5L683.7,732.0L688.7,732.7L701.7,737.2L713.4,747.7L715.9,752.9","shields":[["10",737.1,512.5],["10",1052.9,559.7],["10",1231.8,607.5],["215",865.4,504.5],["15",763.2,518.5],["210",661.7,492.0],["5",552.7,569.6]],"K":500,"CL":0.8290375725550416,"LON0":-119.4,"LAT1":35.05,"W":1741.0,"H":1100.0};
+const PLACES={la:{lo:-118.2650,la:34.0372,lab:'Los Angeles',sub:'California Hospital, room 740'},sb:{lo:-117.2925,la:34.1480,lab:'San Bernardino',sub:'3150 N E St, the store'},indio:{lo:-116.2381,la:33.6829,lab:'Indio',sub:'Empire Polo Club, Coachella'},c1:{lo:-117.50,la:34.09,sub:'Beat Cinema',ap:1},c2:{lo:-117.38,la:33.98,sub:'Sole Alley',ap:1},c3:{lo:-117.21,la:34.02,sub:'Creative Grounds',ap:1},ie:{lo:-117.45,la:33.90,lab:'The IE circuit',sub:'Beat Cinema, Sole Alley, Creative Grounds',grp:['c1','c2','c3']}};
+const LABS=[['Los Angeles',-118.235,34.0,'city big r'],['Pasadena',-118.144,34.148,'city mn'],['Long Beach',-118.19,33.77,'city mn'],['Pomona',-117.75,34.055,'city mn'],['Ontario',-117.65,34.063,'city mn'],['Riverside',-117.396,33.953,'city mn'],['San Bernardino',-117.255,34.118,'city big r mp1'],['Redlands',-117.18,34.055,'city mn'],['Palm Springs',-116.62,33.87,'city'],['Indio',-116.10,33.645,'city'],['Irvine',-117.79,33.68,'city mn'],['Victorville',-117.29,34.536,'city mn'],['San Gabriel Mtns',-117.95,34.30,'mtn'],['San Bernardino Mtns',-116.85,34.29,'mtn'],['San Jacinto Mtns',-116.68,33.72,'mtn'],['Pacific Ocean',-118.10,33.60,'sea'],['Salton Sea',-115.92,33.36,'sea'],['San Bernardino County',-116.55,34.40,'cty'],['Riverside County',-116.55,33.58,'cty'],['Los Angeles County',-118.25,34.44,'cty']];
+const msvg=$('#mapSvg'),mov=$('#mapOv'),mapEl=$('#map');
+const prj=(lo,la)=>[(lo-GEO.LON0)*GEO.CL*GEO.K,(GEO.LAT1-la)*GEO.K];
+const V={x:840,y:540,s:.5,fit:.5};
+function buildMap(){const nums={};MOM.forEach(m=>{if(m.at)(nums[m.at]=nums[m.at]||[]).push(m.n)});
+ let g=`<defs><pattern id="sea" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e7e6de"/><path d="M0 4.5h9" stroke="#6b8392" stroke-width=".6" opacity=".55"/></pattern>
+ <pattern id="urb" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#6a5634" opacity=".55"/><circle cx="5.5" cy="5.5" r=".7" fill="#6a5634" opacity=".35"/></pattern>
+ <pattern id="lak" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="7" height="7" fill="#dfe0da"/><path d="M0 3.5h7" stroke="#4a6170" stroke-width=".7"/></pattern></defs>`;
+ g+=`<rect x="-400" y="-400" width="${GEO.W+800}" height="${GEO.H+800}" fill="url(#sea)"/>`;
+ g+=`<path d="${GEO.land}" fill="#dcc7a2" stroke="#17140f" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+ g+=`<path d="${GEO.urban}" fill="url(#urb)" stroke="#8a7350" stroke-width=".5" vector-effect="non-scaling-stroke" opacity=".9"/>`;
+ g+=`<path d="${GEO.lake}" fill="url(#lak)" stroke="#17140f" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+ let gr='';for(let lo=-119;lo<=-115.5;lo+=.5){const [x]=prj(lo,34);gr+=`M${x.toFixed(1)},-400V${GEO.H+400}`}for(let la=33;la<=35;la+=.5){const [,y]=prj(-118,la);gr+=`M-400,${y.toFixed(1)}H${GEO.W+400}`}
+ g+=`<path d="${gr}" stroke="#17140f" stroke-width=".6" opacity=".22" stroke-dasharray="2 5" fill="none" vector-effect="non-scaling-stroke"/>`;
+ g+=`<path d="${GEO.county}" fill="none" stroke="#17140f" stroke-width="1" stroke-dasharray="7 4 1.5 4" opacity=".55" vector-effect="non-scaling-stroke"/>`;
+ g+=`<path d="${GEO.minor}" fill="none" stroke="#5a4c38" stroke-width=".9" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`;
+ g+=`<path d="${GEO.major}" fill="none" stroke="#f4efe4" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><path d="${GEO.major}" fill="none" stroke="#17140f" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const [lx,ly]=prj(PLACES.la.lo,PLACES.la.la),[sx,sy]=prj(PLACES.sb.lo,PLACES.sb.la),[ix,iy]=prj(PLACES.indio.lo,PLACES.indio.la);
+ g+=`<path d="M${lx},${ly} Q${(lx+sx)/2},${Math.min(ly,sy)-70} ${sx},${sy} Q${(sx+ix)/2},${Math.min(sy,iy)-40} ${ix},${iy}" fill="none" stroke="#e8442a" stroke-width="2.2" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+ msvg.innerHTML=g;
+ let o='';LABS.forEach(([t,lo,la,c])=>{const [x,y]=prj(lo,la);o+=`<span class="ml ${c}" data-x="${x}" data-y="${y}">${t}</span>`});
+ GEO.shields.forEach(([n,x,y])=>o+=`<span class="ml sh${n.length>2?'':''}" data-x="${x}" data-y="${y}">${n}</span>`);
+ const [rx,ry]=prj(-117.40,34.04);o+=`<span class="ring" data-x="${rx}" data-y="${ry}" data-r="62"><em>the IE circuit, approx.</em></span>`;
+ Object.entries(PLACES).forEach(([k,p])=>{const [x,y]=prj(p.lo,p.la);const lab=(p.grp?p.grp.flatMap(g=>nums[g]||[]):(nums[k]||[])).map(n=>String(n).padStart(2,'0')).join(', ');
+  o+=`<button class="mp${p.ap?" ap":""}${p.grp?" grp":""}" type="button" data-at="${k}" data-x="${x}" data-y="${y}" aria-expanded="false" aria-label="${esc((p.lab?p.lab+', ':'')+p.sub)}, detail ${lab}"><b>${lab}</b><i></i>${p.ap?`<span>${esc(p.sub)}</span>`:''}</button>`});
+ mov.innerHTML=o;placeMap()}
+function clampV(){const W=mapEl.clientWidth,H=mapEl.clientHeight;V.s=clamp(V.s,V.fit*.85,V.fit*7);const hw=W/2/V.s,hh=H/2/V.s;V.x=clamp(V.x,Math.min(hw,GEO.W-hw),Math.max(hw,GEO.W-hw));V.y=clamp(V.y,Math.min(hh,GEO.H-hh),Math.max(hh,GEO.H-hh))}
+function placeMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W)return;clampV();
+ msvg.setAttribute('viewBox',`${(V.x-W/2/V.s).toFixed(2)} ${(V.y-H/2/V.s).toFixed(2)} ${(W/V.s).toFixed(2)} ${(H/V.s).toFixed(2)}`);
+ const z=V.s/V.fit;mapEl.classList.toggle('zoomed',z>1.05);
+ mov.querySelectorAll('[data-x]').forEach(el=>{const x=(+el.dataset.x-V.x)*V.s+W/2,y=(+el.dataset.y-V.y)*V.s+H/2;el.style.left=x+'px';el.style.top=y+'px';
+  if(el.classList.contains('ring')){const r=+el.dataset.r*V.s*2;el.style.width=el.style.height=r+'px'}
+  if(el.classList.contains('cty'))el.style.opacity=z>1.4?0:1;
+  const ph=W<700;if(el.classList.contains('sh'))el.style.opacity=ph&&z<1.6?0:1;
+  if(el.classList.contains('mn'))el.style.opacity=z<(ph?2.2:1.5)?0:1;
+  if(el.classList.contains('mtn')||el.classList.contains('mp1'))el.style.opacity=ph&&z<1.6?0:1;
+  if(el.classList.contains('ap')||el.classList.contains('ring'))el.style.visibility=z>=2.2?'visible':'hidden';
+  if(el.classList.contains('grp'))el.style.visibility=z>=2.2?'hidden':'visible'});
+ const pop=$('#pop');if(!pop.hidden&&pop._at){const p=PLACES[pop._at],[x,y]=prj(p.lo,p.la);const hw=pop.offsetWidth/2+8;pop.style.left=clamp((x-V.x)*V.s+W/2,hw,W-hw)+'px';pop.style.top=((y-V.y)*V.s+H/2)+'px'}
+ const mi=1609.34/111000*GEO.K*V.s;let n=[1,2,5,10,20,50].find(n=>n*mi>=70)||50;$('#sbI').style.width=(n*mi).toFixed(1)+'px';$('#sbL').textContent=`${n} mile${n>1?'s':''}`}
+function fitMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;const [a,b]=prj(-118.45,34.30),[c,d]=prj(-116.05,33.55);V.fit=Math.min(W/(c-a),H/(d-b));V.s=V.fit;V.x=(a+c)/2;V.y=(b+d)/2;placeMap()}
+let anim=null;function flyTo(x,y,s){cancelAnimationFrame(anim);if(RM){Object.assign(V,{x,y,s});placeMap();return}const a={...V},t0=performance.now();const st=t=>{const k=ease(clamp((t-t0)/650,0,1));V.x=a.x+(x-a.x)*k;V.y=a.y+(y-a.y)*k;V.s=a.s*Math.pow(s/a.s,k);placeMap();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+function zoomBy(f,cx,cy){const W=mapEl.clientWidth,H=mapEl.clientHeight;cx=cx??W/2;cy=cy??H/2;const mx=V.x+(cx-W/2)/V.s,my=V.y+(cy-H/2)/V.s;const ns=clamp(V.s*f,V.fit*.85,V.fit*7);V.x=mx-(cx-W/2)/ns;V.y=my-(cy-H/2)/ns;V.s=ns;placeMap()}
+$('#mzIn').addEventListener('click',()=>flyTo(V.x,V.y,V.s*1.6));$('#mzOut').addEventListener('click',()=>flyTo(V.x,V.y,V.s/1.6));$('#mzFit').addEventListener('click',()=>{closePop();const s0={...V};fitMap();const f={...V};Object.assign(V,s0);flyTo(f.x,f.y,f.s)});
+/* drag, pinch, trackpad pinch */
+const ptr=new Map();let pinch0=null,moved=false;
+mapEl.addEventListener('pointerdown',ev=>{if(ev.target.closest('.mctl,.pop,.mp'))return;if(ev.pointerType==='touch'&&!mapEl.classList.contains('zoomed')&&ptr.size===0){ptr.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});return}ptr.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});mapEl.setPointerCapture(ev.pointerId);mapEl.classList.add('drag');moved=false;cancelAnimationFrame(anim)});
+mapEl.addEventListener('pointermove',ev=>{if(!ptr.has(ev.pointerId))return;const p=ptr.get(ev.pointerId);const r=mapEl.getBoundingClientRect();
+ if(ptr.size===2){const [a,b]=[...ptr.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=ev.clientX;p.y=ev.clientY;const [c,e]=[...ptr.values()];const d1=Math.hypot(c.x-e.x,c.y-e.y);if(d0>0)zoomBy(d1/d0,(c.x+e.x)/2-r.left,(c.y+e.y)/2-r.top);moved=true;return}
+ if(ev.pointerType==='touch'&&!mapEl.classList.contains('zoomed'))return;
+ const dx=ev.clientX-p.x,dy=ev.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;p.x=ev.clientX;p.y=ev.clientY;V.x-=dx/V.s;V.y-=dy/V.s;placeMap()});
+const endP=ev=>{ptr.delete(ev.pointerId);if(!ptr.size)mapEl.classList.remove('drag')};mapEl.addEventListener('pointerup',endP);mapEl.addEventListener('pointercancel',endP);
+mapEl.addEventListener('wheel',ev=>{if(!(ev.ctrlKey||ev.metaKey))return;ev.preventDefault();const r=mapEl.getBoundingClientRect();zoomBy(Math.exp(-ev.deltaY*.01),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+/* pins open a small card */
+function closePop(){const p=$('#pop');p.hidden=true;p._at=null;$$('.mp').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function openPop(at){const p=PLACES[at],ms=MOM.filter(m=>p.grp?p.grp.includes(m.at):m.at===at),pop=$('#pop');$$('.mp').forEach(b=>b.setAttribute('aria-expanded',b.dataset.at===at));
+ pop.innerHTML=`<button class="px" type="button" aria-label="Close">×</button><b>${esc(p.lab||p.sub)}</b><small>${esc(p.lab?p.sub:'on the IE circuit, spot approximate')}${p.grp?'. spots approximate':''}</small><ul>${ms.map(m=>`<li><button type="button" data-go="${m.n}"><em>${String(m.n).padStart(2,'0')}</em>${esc(m.t)}, ${m.y}</button></li>`).join('')}</ul>`;
+ pop.hidden=false;pop._at=at;const [x,y]=prj(p.lo,p.la),ns=Math.max(V.s,V.fit*2.6),off=Math.min(120,mapEl.clientHeight*.26);flyTo(x,y-off/ns,ns);pop.querySelector('[data-go]')?.focus({preventScroll:true})}
+mov.addEventListener('click',ev=>{const b=ev.target.closest('.mp');if(!b||moved)return;openPop(b.dataset.at)});
+$('#pop').addEventListener('click',ev=>{if(ev.target.closest('.px')){closePop();return}const g=ev.target.closest('[data-go]');if(!g)return;setF('all');const el=$('#dt'+g.dataset.go);el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});$$('.dt').forEach(d=>d.classList.remove('flash'));el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#pop').hidden)closePop()});
+new ResizeObserver(()=>{const keep=V.s/V.fit;fitMap();if(keep>1.05){}}).observe(mapEl);
 $('#dets').innerHTML=MOM.map(m=>`<li class="dt${m.big?' big':''}" id="dt${m.n}" data-f="${m.f}" data-at="${m.at||''}"><div class="ph ${m.ph}"><span class="tbc">photo to come</span></div><span class="bub" aria-hidden="true"><b>${String(m.n).padStart(2,'0')}</b><span>SHT 03</span></span><div class="bd"><p class="meta"><em>${m.y}</em><span>${{store:'The store',live:'Live',life:'Life',press:'Press'}[m.f]}</span></p><h3>${esc(m.t.toLowerCase())}</h3><p class="pl">${esc(m.pl)}</p><p>${esc(m.x)}</p>${m.link||m.act?`<div class="acts">${m.link?`<a class="pill sm" href="${m.link}" target="_blank" rel="noopener">Listen to the episode</a>`:''}${m.act?`<a class="pill sm k" href="${m.act[0]}">${m.act[1]}</a>`:''}</div>`:''}</div></li>`).join('');
-$$('.dt').forEach(d=>{const at=d.dataset.at;if(!at)return;d.addEventListener('pointerenter',()=>$(`.pin3[data-at="${at}"]`)?.classList.add('on'));d.addEventListener('pointerleave',()=>$(`.pin3[data-at="${at}"]`)?.classList.remove('on'))});
+$$('.dt').forEach(d=>{const at=d.dataset.at;if(!at)return;d.addEventListener('pointerenter',()=>$(`.mp[data-at="${at}"]`)?.classList.add('on'));d.addEventListener('pointerleave',()=>$(`.mp[data-at="${at}"]`)?.classList.remove('on'))});
 function setF(f){$$('.mo-f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));let n=0;$$('.dt').forEach(d=>{const on=f==='all'||d.dataset.f===f;d.hidden=!on;if(on)n++});$('#moCount').textContent=`${n} of ${MOM.length} shown`}
 $$('.mo-f button').forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
-drawPlan();setF('all');
-function centerPlan(){const c=$('#psc');if(c&&c.scrollWidth>c.clientWidth)c.scrollLeft=(c.scrollWidth*.56)-c.clientWidth/2}
+buildMap();setF('all');
 
 
 /* =================== ABOUT =================== */
-$('#bkF').addEventListener('submit',ev=>{ev.preventDefault();const ok=$('#bkN').value.trim()&&/^\S+@\S+\.\S+$/.test($('#bkE').value.trim());$('#bkMsg').textContent=ok?'Draft: booking requests are not connected yet, so nothing was sent.':'Add your name and a full email so he can write back.'});
+$('#bkF').addEventListener('submit',ev=>{ev.preventDefault();const ok=$('#bkN').value.trim()&&/^\S+@\S+\.\S+$/.test($('#bkE').value.trim());$('#bkMsg').textContent=ok?'Draft: booking requests are not connected yet, so nothing was sent.':'Add your name and a full email so I can write back.'});
 
 
 /* =================== SHOP + the bag =================== */
@@ -1039,14 +1255,35 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#slipW').hidd
 $('#shop').addEventListener('click',ev=>{const a=ev.target.closest('[data-add]');if(!a)return;const k=a.dataset.add;const sz=$(`input[name="sz-${k}"]:checked`);const ny=$('#nyp-'+k);bagAdd(k,sz?sz.value:'',ny?Math.max(0,Math.round(+ny.value||0)):null)});
 bagRender();
 
+
+/* =================== LETTERS =================== */
+const LET=[
+ {n:4,d:'December 2026',su:'the archive comes home',p:['Sixteen years of records used to live in a lot of places. As of now they live here, every one of them, from Happy December to The Good Fight, in the order they happened.','The station is new too. BUMP is on the air most of the day, on Dial and on this site. Records from the crates in the afternoon, and me live from the studio in the evening when I can make it.','If you came over from Bandcamp, thank you for staying with me. Everything you bought there still counts, and the library on this site will hold it all once checkout is switched on.'],ps:'the archive is a road now. start at 2010 and drive.',enc:[['#archive','Fly the archive'],['#channel','Tune to BUMP']]},
+ {n:3,d:'February 2025',su:'the good fight',p:['Five songs to start the year. $in made every beat and I wrote and performed everything on top of them.','We kept it short on purpose. It is meant to be played front to back on a drive, and then played again.','It is pay what you want. If you can only do the minimum, that is fine. If you can do more, it goes straight back into the next one.'],ps:'track three is the one. you will know it.',enc:[['#shop','Get The Good Fight']]},
+ {n:2,d:'2023',su:'room 740',p:['Most of you know about the car by now. What you might not know is that I did not stop working.','Room 740 at California Hospital became a studio for a week. Seven songs in seven days, recorded from the bed, with whatever I could reach.','The EP carries the room number. I lived to tell it, and this is me telling it.'],ps:'thank you to every nurse who let me keep the headphones on.',enc:[['#archive','Hear Room 740']]},
+ {n:1,d:'2021',su:'closing the store',p:['After four years, Serious Cartoons is closing its doors at 3150 N E St.','It was a record store and a comic shop, but mostly it was a place to be. A lot of you played your first show there, or found the record that changed things for you.','Gilead7 and I built it with our hands. The doors close, but nothing that happened in there goes anywhere.'],ps:'the key is still on my ring.',enc:[['#moments','See the store on the site plan']]}];
+const READ=new Set();let li=0;
+const lgSvg='<svg viewBox="0 0 780 447" aria-hidden="true"><use href="#lgW" fill="#17140f"/><use href="#lgM" fill="#17140f"/></svg>';
+function drawIdx(){$('#ltIdx').innerHTML=LET.map((l,i)=>`<li><button type="button" data-li="${i}" aria-current="${i===li}"><span class="no">No. ${String(l.n).padStart(2,'0')}</span><span class="su">${esc(l.su)}</span><span class="un${READ.has(i)?' read':''}" aria-label="${READ.has(i)?'read':'unread'}"></span><span class="dt2">${l.d}</span></button></li>`).join('');$('#ltCount').textContent=`${LET.length} letters`}
+function openLetter(i,anim){li=i;READ.add(i);const l=LET[i],el=$('#letter');
+ el.innerHTML=`<header class="lh">${lgSvg}<dl><dt>No.</dt><dd>${String(l.n).padStart(2,'0')}</dd><dt>Date</dt><dd>${l.d}</dd><dt>To</dt><dd>You, the list</dd></dl></header><span class="smp">sample text for now.</span>
+ <h2>${esc(l.su)}</h2><div class="tx">${l.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div><p class="sig">phantom</p><p class="ps">p.s. ${esc(l.ps)}</p>
+ <footer class="lfoot"><div class="enc"><b>Enclosed</b>${l.enc.map(([h,t])=>`<a class="pill sm" href="${h}">${esc(t)}</a>`).join('')}</div><span class="desk" role="img" aria-label="Stamped: from the desk of Phantom Thrett"><small>From the desk of</small><svg viewBox="0 0 780 447" aria-hidden="true"><use href="#lgW" fill="currentColor"/><use href="#lgM" fill="currentColor"/></svg><span>San Bernardino, CA</span></span></footer>`;
+ $('#ltNav').innerHTML=`<button class="arw" type="button" data-step2="-1" aria-label="Newer letter"${i===0?' disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span>${i+1} of ${LET.length}</span><button class="arw" type="button" data-step2="1" aria-label="Older letter"${i===LET.length-1?' disabled':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+ if(anim&&!RM){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}drawIdx()}
+$('#ltIdx').addEventListener('click',ev=>{const b=ev.target.closest('[data-li]');if(!b)return;openLetter(+b.dataset.li,true);if(innerWidth<=900)$('#letter').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+$('#ltNav').addEventListener('click',ev=>{const b=ev.target.closest('[data-step2]');if(!b)return;openLetter(clamp(li+ +b.dataset.step2,0,LET.length-1),true);$('#letter').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+$('#rpF').addEventListener('submit',ev=>{ev.preventDefault();const ok=/^\S+@\S+\.\S+$/.test($('#rpE').value.trim());const any=['#rp1','#rp2','#rp3'].some(x=>$(x).checked);$('#rpM').textContent=!ok?'That needs a full email, like you@example.com.':!any?'Tick at least one thing to send.':'Draft: the list is not connected yet, so nothing was saved.'});
+openLetter(0,false);
+
 /* =================== pages =================== */
-const STUB={letters:['06','letters','Notes from the studio, new records first, and a heads-up when BUMP goes live.',''],library:['07','library','What you have bought, ready to play or download.','']};
-function route(){const h=location.hash.slice(1);const pg=h==='archive'?'archive':h==='channel'?'channel':h==='moments'?'moments':h==='about'?'about':h==='shop'?'shop':STUB[h]?'stub':'home';
+const STUB={library:['07','library','What you have bought, ready to play or download.','']};
+function route(){const h=location.hash.slice(1);const pg=h==='archive'?'archive':h==='channel'?'channel':h==='moments'?'moments':h==='about'?'about':h==='shop'?'shop':h==='letters'?'letters':STUB[h]?'stub':'home';
  $$('.page').forEach(p=>p.hidden=p.dataset.page!==pg);closeDet();try{closeSlip()}catch(e){}document.body.className='on-'+pg;document.body.classList.toggle('is-live',P.live&&P.on);
  if(pg==='stub'){const s=STUB[h];$('#stN').textContent='Drawing '+s[0];$('#stH').textContent=s[1];$('#stP').textContent=s[2];$('#stB').textContent=s[0];$('#stT').textContent=s[1];$('#stS').textContent='Sheet '+(+s[0]+1)+' of 7';$('#stubBox').className='sheet '+s[3];if(s[3]==='ink')document.body.classList.add('dark');document.title=`${s[1][0].toUpperCase()+s[1].slice(1)}, Phantom Thrett`}
- else document.title=pg==='archive'?'Archive, Phantom Thrett':pg==='channel'?'BUMP, Phantom Power':pg==='moments'?'Moments, Phantom Thrett':pg==='about'?'About, Phantom Thrett':pg==='shop'?'Shop, Phantom Thrett':'Phantom Thrett';
+ else document.title=pg==='archive'?'Archive, Phantom Thrett':pg==='channel'?'BUMP, Phantom Power':pg==='moments'?'Moments, Phantom Thrett':pg==='about'?'About, Phantom Thrett':pg==='shop'?'Shop, Phantom Thrett':pg==='letters'?'Letters, Phantom Thrett':'Phantom Thrett';
  if(pg==='channel')document.body.classList.add('dark');
- if(pg==='moments')requestAnimationFrame(centerPlan);
+ if(pg==='moments')requestAnimationFrame(()=>{closePop();fitMap()});
  if(pg==='home'&&enter){enter=null;scrollTo(0,Math.round($('#home').offsetHeight*.55))}else scrollTo(0,0);
  SM.home=homeRaw();SM.fly=0;hudY=0;hudT='';
  if(pg==='archive')$('#archive').style.height=(EV.length*46+100)+'vh';
